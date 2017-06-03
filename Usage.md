@@ -61,7 +61,7 @@ If you're starting the debug shell from inside a class context, you can pass an 
 If you call the shortcut `eval(\Psy\sh())` from inside a class context, you'll get `$this` bound for free.
 
 
-### More usage info
+## More usage info
 
  * [[✨ Magic variables|Magic variables]]
  * [[⏳ Managing history|History]]

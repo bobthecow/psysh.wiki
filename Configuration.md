@@ -48,7 +48,7 @@ if (is_file(getcwd() . '/vendor/autoload.php')) {
 This shouldn’t be necessary if you’ve installed PsySH as a Composer dependency (or dev dependency) for your project. It will already be using the Composer autoloader in that case.
 
 
-### More configuration info
+## More configuration info
 
  * [[🎛 Config options|Config options]]
  * [[📄 Sample config file|Sample config]]
