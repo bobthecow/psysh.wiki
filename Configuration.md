@@ -1,6 +1,6 @@
 # 🛠 Configuration
 
-While PsySH strives to detect the right settings automatically, you might want to fine-tune the configuration yourself. Add a file to `~/.config/psysh/config.php` (or `C:\Users\{USER}\AppData\Roaming\PsySH\config.php` on Windows):
+While PsySH strives to detect the right settings automatically, you might want to fine-tune the configuration yourself. Add a file to `~/.config/psysh/config.php` (or `C:\Users\{USER}\AppData\Roaming\PsySH\config.php` on Windows).
 
 ```php
 <?php
@@ -19,6 +19,7 @@ return [
 
 See [[the full list of configuration options|Config options]] and [[a sample config file|Sample config]] for further explanation of the available options.
 
+
 ### Per-project config files
 
 When PsySH starts, it checks for a per-project `.psysh.php` config file in the current directory. Both the global and the local config files are used if they exist, with global `config.php` being loaded first.
@@ -36,7 +37,7 @@ PsySH config files are PHP, so you can do pretty much anything you want in there
 
 ### Automatically load Composer dependencies
 
-Add something like this to the top of your PsySH config:
+Add something like this to the top of your PsySH config.
 
 ```php
 // Automatically autoload Composer dependencies
@@ -46,6 +47,21 @@ if (is_file(getcwd() . '/vendor/autoload.php')) {
 ```
 
 This shouldn’t be necessary if you’ve installed PsySH as a Composer dependency (or dev dependency) for your project. It will already be using the Composer autoloader in that case.
+
+
+### Per-project `.php.ini` files
+
+Support overriding [`php.ini` directives](http://php.net/manual/en/ini.list.php) by dropping a `.php.ini` file in the current directory.
+
+```php
+// Support per-project `php.ini` directive overrides
+if (is_file(getcwd() . '/.php.ini')) {
+    $conf = parse_ini_file(getcwd() . '/.php.ini');
+    foreach ($conf as $key => $val) {
+        ini_set($key, $val);
+    }
+}
+```
 
 
 ## More configuration info
