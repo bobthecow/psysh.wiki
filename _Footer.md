@@ -1,0 +1,1 @@
+[[🏠 Home|Home]] | [[💾 Installation|Installation]] | [[🖥 Usage|Usage]] | [[📢 Commands|Commands]] | [[🛠 Configuration|Configuration]] | [[🔌 Integrations|Integrations]]
