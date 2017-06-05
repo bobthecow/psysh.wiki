@@ -51,17 +51,19 @@ This shouldn’t be necessary if you’ve installed PsySH as a Composer dependen
 
 ### Per-project `.php.ini` files
 
-Support overriding [`php.ini` directives](http://php.net/manual/en/ini.list.php) by dropping a `.php.ini` file in the current directory.
+Support overriding [`php.ini` directives](http://php.net/manual/en/ini.list.php) by dropping a `.user.ini` file in the current directory. Then add a snippet to the top of your `config.php`.
 
 ```php
 // Support per-project `php.ini` directive overrides
-if (is_file(getcwd() . '/.php.ini')) {
-    $conf = parse_ini_file(getcwd() . '/.php.ini');
+if (is_file(getcwd() . '/.user.ini')) {
+    $conf = parse_ini_file(getcwd() . '/.user.ini');
     foreach ($conf as $key => $val) {
         ini_set($key, $val);
     }
 }
 ```
+
+_Note that, because this is done in userland, only [`php.ini` directives changeable in `PHP_INI_ALL` or `PHP_INI_USER`](http://php.net/manual/en/ini.list.php) can be set._
 
 
 ## More configuration info
