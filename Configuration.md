@@ -49,7 +49,7 @@ if (is_file(getcwd() . '/vendor/autoload.php')) {
 This shouldn’t be necessary if you’ve installed PsySH as a Composer dependency (or dev dependency) for your project. It will already be using the Composer autoloader in that case.
 
 
-### Per-project `.php.ini` files
+### Per-project `.user.ini` files
 
 Support overriding [`php.ini` directives](http://php.net/manual/en/ini.list.php) by dropping a `.user.ini` file in the current directory. Then add a snippet to the top of your `config.php`.
 
