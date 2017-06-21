@@ -41,7 +41,7 @@ eval(\Psy\sh());
 … which is just a shorter way of saying:
 
 ```php
-extract(\Psy\Shell::debug(get_defined_vars()));
+extract(\Psy\debug(get_defined_vars()));
 ```
 
 When your script reaches this point, execution will be suspended and you'll be dropped into a PsySH shell. Your program state is loaded and available for you to inspect and experiment with.
@@ -49,13 +49,13 @@ When your script reaches this point, execution will be suspended and you'll be d
 Pro Tip™: You don't have to use `get_defined_vars`… You can pass anything you want in as your debugging context:
 
 ```php
-$result = \Psy\Shell::debug(['app' => $myApp]);
+$result = \Psy\debug(['app' => $myApp]);
 ```
 
 If you're starting the debug shell from inside a class context, you can pass an optional second argument to add a bound object to the shell. This is super useful because you'll be able to call things on `$this` inside your debug shell, and you will have full access to private and protected members of your current context:
 
 ```php
-\Psy\Shell::debug(get_defined_vars(), $this);
+\Psy\debug(get_defined_vars(), $this);
 ```
 
 If you call the shortcut `eval(\Psy\sh())` from inside a class context, you'll get `$this` bound for free.
