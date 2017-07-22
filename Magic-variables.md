@@ -6,7 +6,7 @@ PsySH injects a number of magic variables into the session. You can use these ju
 |----------------|----------------------|
 | `$_`           | Last result          |
 | `$_e`          | Last exception       |
-| `$_out`        | Last `stdout` output |
+| `$__out`       | Last `stdout` output |
 | `$__file`      | Last file path       |
 | `$__line`      | Last line            |
 | `$__dir`       | Last directory path  |
