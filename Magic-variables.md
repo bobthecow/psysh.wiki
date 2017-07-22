@@ -2,17 +2,18 @@
 
 PsySH injects a number of magic variables into the session. You can use these just like you'd use any other variable.
 
-|    Variable    |        Value        |
-|----------------|---------------------|
-| `$_`           | Last result         |
-| `$_e`          | Last exception      |
-| `$__file`      | Last file path      |
-| `$__line`      | Last line           |
-| `$__dir`       | Last directory path |
-| `$__class`     | Last class name     |
-| `$__method`    | Last method name    |
-| `$__function`  | Last function name  |
-| `$__namespace` | Last namespace name |
+|    Variable    |        Value         |
+|----------------|----------------------|
+| `$_`           | Last result          |
+| `$_e`          | Last exception       |
+| `$_out`        | Last `stdout` output |
+| `$__file`      | Last file path       |
+| `$__line`      | Last line            |
+| `$__dir`       | Last directory path  |
+| `$__class`     | Last class name      |
+| `$__method`    | Last method name     |
+| `$__function`  | Last function name   |
+| `$__namespace` | Last namespace name  |
 
 ### Last result
 
@@ -47,6 +48,18 @@ Exception with message 'wat'
 You can also use the `wtf` command to view the latest exception's backtrace, and `show --ex` to view the code which threw the exception.
 
 To throw the most recent exception out of the current PsySH session, use the `throw-up` command.
+
+
+### Last `stdout` output
+
+The `stdout` output from the last code executed is captured, and is available as `$__out`.
+
+```
+>>> echo "wat"
+wat
+>>> $__out
+=> "wat"
+```
 
 
 ### Last file, line and directory
