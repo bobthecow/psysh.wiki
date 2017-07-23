@@ -2,7 +2,7 @@
 
 ### PsySH as a REPL
 
-PsySH functions as a <abbr title="Read-Eval-Print Loop">REPL</abbr> for PHP right out of the box! Once you've [[installed PsySH|Installation]], running it directly (`psysh` or `./psysh`) will drop you into an interactive prompt, like so:
+PsySH functions as a <abbr title="Read-Eval-Print Loop">REPL</abbr> for PHP right out of the box! Once you’ve [[installed PsySH|Installation]], running it directly (`psysh` or `./psysh`) will drop you into an interactive prompt, like so:
 
 ```
 ~ $ ./psysh
@@ -32,7 +32,7 @@ To use PsySH as a debugger, install it as a Composer dependency or include the P
 require('/path/to/psysh');
 ```
 
-Then, drop this line into your script where you'd like to have a breakpoint:
+Then, drop this line into your script where you’d like to have a breakpoint:
 
 ```php
 eval(\Psy\sh());
@@ -44,21 +44,21 @@ eval(\Psy\sh());
 extract(\Psy\debug(get_defined_vars()));
 ```
 
-When your script reaches this point, execution will be suspended and you'll be dropped into a PsySH shell. Your program state is loaded and available for you to inspect and experiment with.
+When your script reaches this point, execution will be suspended and you’ll be dropped into a PsySH shell. Your program state is loaded and available for you to inspect and experiment with.
 
-Pro Tip™: You don't have to use `get_defined_vars`… You can pass anything you want in as your debugging context:
+Pro Tip™: You don’t have to use `get_defined_vars`… You can pass anything you want in as your debugging context:
 
 ```php
 $result = \Psy\debug(['app' => $myApp]);
 ```
 
-If you're starting the debug shell from inside a class context, you can pass an optional second argument to add a bound object to the shell. This is super useful because you'll be able to call things on `$this` inside your debug shell, and you will have full access to private and protected members of your current context:
+If you’re starting the debug shell from inside a class context, you can pass an optional second argument to add a bound object to the shell. This is super useful because you’ll be able to call things on `$this` inside your debug shell, and you will have full access to private and protected members of your current context:
 
 ```php
 \Psy\debug(get_defined_vars(), $this);
 ```
 
-If you call the shortcut `eval(\Psy\sh())` from inside a class context, you'll get `$this` bound for free.
+If you call the shortcut `eval(\Psy\sh())` from inside a class context, you’ll get `$this` bound for free.
 
 
 ## More usage info

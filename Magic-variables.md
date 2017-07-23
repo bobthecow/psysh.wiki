@@ -1,6 +1,6 @@
 # ✨ Magic variables
 
-PsySH injects a number of magic variables into the session. You can use these just like you'd use any other variable.
+PsySH injects a number of magic variables into the session. You can use these just like you’d use any other variable.
 
 |    Variable    |        Value         |
 |----------------|----------------------|
@@ -45,7 +45,7 @@ Exception with message 'wat'
 >>>
 ```
 
-You can also use the `wtf` command to view the latest exception's backtrace, and `show --ex` to view the code which threw the exception.
+You can also use the `wtf` command to view the latest exception’s backtrace, and `show --ex` to view the code which threw the exception.
 
 To throw the most recent exception out of the current PsySH session, use the `throw-up` command.
 

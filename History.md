@@ -5,7 +5,7 @@ The `history` command is your primary interface to PsySH history. With this comm
 
 ### Showing history
 
-When invoked without options, the `history` command shows all PsySH history. If there's a lot of it, the output will be paged.
+When invoked without options, the `history` command shows all PsySH history. If there’s a lot of it, the output will be paged.
 
 ```
 >>> hist
@@ -51,7 +51,7 @@ Use the `--grep` option to filter your history.
 >>>
 ```
 
-Use `-i` to do a case-insensitive search, and `-v` to show only lines which _don't_ match the search pattern.
+Use `-i` to do a case-insensitive search, and `-v` to show only lines which _don’t_ match the search pattern.
 
 ```
 >>> hist --grep WTF -i -v

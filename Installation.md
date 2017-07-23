@@ -8,11 +8,11 @@ chmod +x psysh
 ./psysh
 ```
 
-It's even awesomer if you put it somewhere in your system path (like `/usr/local/bin` or `~/bin`)!
+It’s even awesomer if you put it somewhere in your system path (like `/usr/local/bin` or `~/bin`)!
 
 Additional releases—including compatibility releases for PHP 5.3, and for PHP without `readline` or `intl`—[are available on GitHub](https://github.com/bobthecow/psysh/releases).
 
-If you're on macOS, and using Homebrew installed PHP, that’s the quickest path to `psysh`.
+If you’re on macOS, and using Homebrew installed PHP, that’s the quickest path to `psysh`.
 
 ```bash
 brew install psysh
