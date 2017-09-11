@@ -28,7 +28,7 @@ From here, you can type PHP code and see the result interactively:
 
 PsySH can be used to set a breakpoint within a script at which point it will pause and provide access to the shell to inspect variables and run commands in the context of where the breakpoint was located. At the current time it does not support step-through debugging (like [xdebug](https://xdebug.org)) but is also less complex with less setup required.
 
-Unfortunately, debugging through a web server like Apache or nginx is also not supported. Debugging is only supported when running PHP scripts from the command line or through [PHP's built-in web server](http://php.net/manual/en/features.commandline.webserver.php).
+Unfortunately, debugging through a web server like Apache or nginx is also not supported. Debugging is only supported when running PHP scripts from the command line or through [PHP's built-in web server](http://php.net/manual/en/features.commandline.webserver.php). If you're interested in helping add this functionality, see [Github issue 121](https://github.com/bobthecow/psysh/issues/121).
 
 To use PsySH as a debugger, install it as a Composer dependency or include the Phar directly in your project:
 
