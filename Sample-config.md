@@ -50,6 +50,9 @@ return [
     // which match that level.
     'errorLoggingLevel' => E_ALL & ~E_NOTICE,
 
+    // Always show array indexes (even for numeric arrays).
+    'forceArrayIndexes' => true,
+
     // Sets the maximum number of entries the history can contain. If set to
     // zero, the history size is unlimited.
     'historySize' => 0,
@@ -57,6 +60,9 @@ return [
     // If this is not set, it falls back to `less`. It is recommended that you
     // set up `cli.pager` in your `php.ini` with your preferred output pager.
     'pager' => 'more',
+
+    // Specify a custom prompt.
+    'prompt' => '>>>',
 
     // PsySH automatically inserts semicolons at the end of input if a statement
     // is missing one. To disable this, set `requireSemicolons` to true.
@@ -83,6 +89,10 @@ return [
     //
     // To disable update checks entirely, set to "never".
     'updateCheck' => 'daily',
+
+    // Enable bracketed paste support. If you use PHP built with readline
+    // (not libedit) and a relatively modern terminal, enable this.
+    'useBracketedPaste' => true,
 
     // By default, PsySH will use a 'forking' execution loop if pcntl is
     // installed. This is by far the best way to use it, but you can override
