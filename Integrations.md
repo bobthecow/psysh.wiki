@@ -12,7 +12,7 @@
  * Jupyter: [Jupyter-PHP](https://github.com/Litipk/Jupyter-PHP)
  * Laravel/Lumen: [`artisan tinker`](https://github.com/laravel/tinker)
  * Magento: [`magerun console`](https://github.com/netz98/n98-magerun/blob/develop/src/N98/Magento/Command/Developer/ConsoleCommand.php)
- * MediaWiki: [`php maintenance/shell.php`](https://github.com/wikimedia/mediawiki/blob/master/maintenance/shell.php)
+ * MediaWiki: [`php maintenance/shell.php`](https://www.mediawiki.org/wiki/Manual:Shell.php)
  * Pantheon CLI: [`terminus cli console`](https://github.com/pantheon-systems/terminus)
  * Phalcon: [`phalcon console`](https://docs.phalconphp.com/en/latest/reference/tools.html)
  * SilverStripe: [`sliver`](https://github.com/littlegiant/sliver)
