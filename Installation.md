@@ -15,7 +15,7 @@ Additional releases—including compatibility releases for PHP 5.3, and for PHP 
 If you’re on macOS, and using Homebrew installed PHP, that’s the quickest path to `psysh`.
 
 ```bash
-brew install psysh
+brew install homebrew/php/psysh
 ```
 
 PsySH [is available via Composer](https://packagist.org/packages/psy/psysh), so you can use it in your project as well.
