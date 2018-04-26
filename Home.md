@@ -6,7 +6,7 @@ PsySH is a runtime developer console, interactive debugger and [REPL](https://en
 
 ### [[💾 Installation|Installation]]
  * [[📕 PHP manual installation|PHP manual]]
-
+ * [[⊞ Windows|Windows]]
 ### [[🖥 Usage|Usage]]
  * [[✨ Magic variables|Magic variables]]
  * [[⏳ Managing history|History]]
