@@ -32,3 +32,4 @@ composer install
 ## More installation info
 
  * [[📕 PHP manual installation|PHP manual]]
+ * [[⊞ Windows|Windows]]
