@@ -18,7 +18,7 @@ You can use the setup installer to search and install the PHP or use [apt-cyg](h
 
 ## [Cmder](http://cmder.net/)
 
-Cmder is some different to Cygwin because works with the PHP binary to Windows without problems.
+Cmder is different to Cygwin because works with the PHP binary to Windows without problems.
 
 ![PsySH in Cmder](https://i.imgur.com/C0fAbvY.png)
 
