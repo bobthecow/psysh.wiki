@@ -2,7 +2,7 @@
 
 ### [[💾 Installation|Installation]]
  * [[📕 PHP manual installation|PHP manual]]
-
+ * [[⊞ Windows|Windows]]
 ### [[🖥 Usage|Usage]]
  * [[✨ Magic variables|Magic variables]]
  * [[⏳ Managing history|History]]
