@@ -1,4 +1,4 @@
-# <img src="https://winaero.com/blog/wp-content/uploads/2016/04/win-logo-dark-icon.png" width="25"> Windows
+#  <img src="https://user-images.githubusercontent.com/53660/40878809-407e8368-664b-11e8-8455-f11602c41dfe.png" width="25"> Windows
 
 If you are user of Windows you need to know how integrate PsySH without troubles and other [headeaches](https://github.com/bobthecow/psysh/issues/428).
 
