@@ -32,4 +32,4 @@ composer install
 ## More installation info
 
  * [[📕 PHP manual installation|PHP manual]]
- * [[<img src="https://winaero.com/blog/wp-content/uploads/2016/04/win-logo-dark-icon.png" width="12"> Windows|Windows]]
+ * [[⊞ Windows|Windows]]
