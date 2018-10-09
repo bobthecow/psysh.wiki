@@ -3,7 +3,7 @@
 Download the `psysh` phar to install.
 
 ```bash
-wget https://git.io/psysh
+wget https://psysh.org/psysh
 chmod +x psysh
 ./psysh
 ```
