@@ -2,6 +2,11 @@
 
 ```php
 <?php
+$defaultIncludes = [];
+$bootstrapPath = __DIR__ . '/include/bootstrap.php';
+if (file_exists($bootstrapPath)) {
+    $defaultIncludes[] = $bootstrapPath;
+}
 
 return [
 
@@ -34,9 +39,7 @@ return [
     // "Default includes" will be included once at the beginning of every PsySH
     // session. This is a good place to add autoloaders for your favorite
     // libraries.
-    'defaultIncludes' => [
-        __DIR__ . '/include/bootstrap.php',
-    ],
+    'defaultIncludes' => $defaultIncludes,
 
     // If set to true, the history will not keep duplicate entries. Newest
     // entries override oldest. This is the equivalent of the
