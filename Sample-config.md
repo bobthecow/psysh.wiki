@@ -2,6 +2,7 @@
 
 ```php
 <?php
+
 $defaultIncludes = [];
 $bootstrapPath = __DIR__ . '/include/bootstrap.php';
 if (file_exists($bootstrapPath)) {
