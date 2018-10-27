@@ -28,6 +28,11 @@ composer install
 ./bin/psysh
 ```
 
+Installation with PHIVE is also supported.
+
+```bash
+sudo phive install -g bobthecow/psysh
+```
 
 ## More installation info
 
