@@ -81,6 +81,7 @@ Help:
 * `clear` — Clear the Psy Shell screen.
 * `doc` — Read the documentation for an object, class, constant, method or property.
 * `dump` — Dump an object or primitive.
+* `edit` — Open an external editor. Afterwards, get produced code in input buffer.
 * `exit` — End the current session and return to caller.
 * `help` — Show a list of commands. Type `help [foo]` for information about [foo].
 * `history` — Show the Psy Shell history.
@@ -88,6 +89,7 @@ Help:
 * `show` — Show the code for an object, class, constant, method or property.
 * `sudo` — Evaluate PHP code, bypassing visibility restrictions.
 * `throw-up` — Throw an exception out of the Psy Shell.
+* `timeit` — Profiles with a timer. 
 * `trace` — Show the current call stack.
 * `whereami` — Show where you are in the code.
 * `wtf` — Show the backtrace of the most recent exception.
