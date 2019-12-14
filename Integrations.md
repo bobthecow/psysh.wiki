@@ -21,4 +21,4 @@
  * WordPress: [`wp-cli shell`](https://github.com/wp-cli/shell-command)
  * Yii 2: [`yii shell`](https://github.com/yiisoft/yii2-shell)
  * Zend Framework 1: [`zf1-psysh`](https://github.com/giorgiolucca/zf1-psysh)
- * Zend Framework 2: [PsyshModule](https://zfmodules.com/gianarb/zf2-psysh-module)
+ * Zend Framework 2: [PsyshModule](https://github.com/gianarb/zf2-psysh-module)
