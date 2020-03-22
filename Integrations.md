@@ -14,7 +14,7 @@
  * Magento: [`magerun console`](https://github.com/netz98/n98-magerun/blob/develop/src/N98/Magento/Command/Developer/ConsoleCommand.php)
  * MediaWiki: [`php maintenance/shell.php`](https://www.mediawiki.org/wiki/Manual:Shell.php)
  * Pantheon CLI: [`terminus cli console`](https://github.com/pantheon-systems/terminus)
- * Phalcon: [`phalcon console`](https://docs.phalconphp.com/en/latest/reference/tools.html)
+ * Phalcon: [`phalcon console`](https://docs.phalcon.io/4.0/en/devtools)
  * SilverStripe: [`sliver`](https://github.com/littlegiant/sliver)
  * Symfony: [sf1-psysh-bootstrap](https://github.com/varas/sf1-psysh-bootstrap)
  * Symfony2: [PsyshBundle](https://github.com/theofidry/PsyshBundle), [symfony-repl](https://github.com/luxifer/symfony-repl)
