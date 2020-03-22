@@ -2,6 +2,7 @@
 
 ### As Seen On…
 
+ * Blink: [`blink shell`](https://github.com/bixuehujin/blink/blob/master/docs/en/5-2-development.md)
  * CakePHP: [`cake console`](http://book.cakephp.org/3.0/en/console-and-shells/repl.html)
  * CiviCRM: [`cv cli`](https://github.com/civicrm/cv)
  * CodeIgniter: [`craftsman console`](https://ci-craftsman.github.io/documentation/)
