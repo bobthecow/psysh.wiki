@@ -61,6 +61,14 @@ return [
     // zero, the history size is unlimited.
     'historySize' => 0,
 
+    // PsySH defaults to interactive mode in a terminal, and non-interactive
+    // mode when input is coming from a pipe.  To override, use:
+    //
+    //   \Psy\Configuration::INTERACTIVE_MODE_FORCED for interactive mode
+    //   \Psy\Configuration::INTERACTIVE_MODE_DISABLED for non-interactive mode
+    //   \Psy\Configuration::INTERACTIVE_MODE_AUTO to choose by connection type
+    'interactiveMode' => \Psy\Configuration::INTERACTIVE_MODE_FORCED,
+
     // If this is not set, it falls back to `less`. It is recommended that you
     // set up `cli.pager` in your `php.ini` with your preferred output pager.
     'pager' => 'more',
