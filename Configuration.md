@@ -65,6 +65,22 @@ if (is_file(getcwd() . '/.user.ini')) {
 
 _Note that, because this is done in userland, only [`php.ini` directives changeable in `PHP_INI_ALL` or `PHP_INI_USER`](http://php.net/manual/en/ini.list.php) can be set._
 
+### Define things defensively
+
+It is definitely possible that we'll require your config files multiple times in the same PHP session (for example, if you set two breakpoints in one request, and we launch the shell twice). If your config files define constants, functions or classes, or require other files, make sure they do those things at most once.
+
+```php
+<?php
+
+require_once __DIR__ . '/helpers.php'; // require_once works great here :)
+
+if (\function_exists('somethingAwesome') {
+    function somethingAwesome()
+    {
+        echo 'DO SOMETHING AWESOME!';
+    }
+}
+```
 
 ## More configuration info
 
