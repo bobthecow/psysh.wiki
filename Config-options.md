@@ -16,7 +16,11 @@
 
 PsySH uses [symfony/var-dumper](https://github.com/symfony/var-dumper)’s casters for presenting scalars, resources, arrays and objects. You can enable additional casters, or write your own! See [caster documentation](http://symfony.com/doc/current/components/var_dumper/advanced.html#casters).
 
-Default: `[]`
+Default:
+
+```php
+'casters' => []
+```
 
 </td>
 </tr>
@@ -101,6 +105,33 @@ Default: `E_ALL`
 Always show array indexes (even for numeric arrays)
 
 Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`formatterStyles`
+
+</td>
+<td>
+
+Override output formatting colors.
+
+Available colors are `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white` and `default`. Available options are `bold`, `underscore`, `blink`, `reverse` and `conceal`.
+
+_Note that the exact effect of these colors and options on output depends on your terminal emulator application and settings._
+
+If you're having a hard time seeing error messages in your terminal try:
+
+```php
+'formatterStyles' => [
+  // name => [foreground, background, [options]],
+  'error' => ['black', 'red', ['bold']],
+]
+```
+
+Default: `[]`
 
 </td>
 </tr>
@@ -313,6 +344,27 @@ PsySH uses a couple of UTF-8 characters in its own output. These can be disabled
 _Note that this does not disable Unicode output in general, it just makes it so PsySH won’t output any itself._
 
 Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`verbosity`
+
+</td>
+<td>
+
+Change output verbosity. This is equivalent to the `--verbose`, `-vv`, `-vvv` and `--quiet` command line flags. Choose from:
+
+ - `\Psy\Configuration::VERBOSITY_QUIET` (this is *really* quiet)
+ - `\Psy\Configuration::VERBOSITY_NORMAL`
+ - `\Psy\Configuration::VERBOSITY_VERBOSE`
+ - `\Psy\Configuration::VERBOSITY_VERY_VERBOSE`
+ - `\Psy\Configuration::VERBOSITY_DEBUG`
+
+
+Default: `\Psy\Configuration::VERBOSITY_NORMAL`
 
 </td>
 </tr>
