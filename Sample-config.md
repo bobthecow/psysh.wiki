@@ -128,6 +128,16 @@ return [
     // it so PsySH won't output any itself.
     'useUnicode' => true,
 
+    // Change output verbosity. This is equivalent to the `--verbose`, `-vv`,
+    // `-vvv` and `--quiet` command line flags. Choose from:
+    //
+    //   \Psy\Configuration::VERBOSITY_QUIET (this is *really* quiet)
+    //   \Psy\Configuration::VERBOSITY_NORMAL
+    //   \Psy\Configuration::VERBOSITY_VERBOSE
+    //   \Psy\Configuration::VERBOSITY_VERY_VERBOSE
+    //   \Psy\Configuration::VERBOSITY_DEBUG
+    'verbosity' => \Psy\Configuration::VERBOSITY_VERBOSE, 
+
     // If multiple versions of the same configuration or data file exist, PsySH
     // will use the file with highest precedence, and will silently ignore all
     // others. With this enabled, a warning will be emitted (but not an
