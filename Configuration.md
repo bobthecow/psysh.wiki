@@ -67,7 +67,9 @@ _Note that, because this is done in userland, only [`php.ini` directives changea
 
 ### Define things defensively
 
-It is definitely possible that we'll require your config files multiple times in the same PHP session (for example, if you set two breakpoints in one request, and we launch the shell twice). If your config files define constants, functions or classes, or require other files, make sure they do those things at most once.
+It is definitely possible that we'll require your config files multiple times in the same PHP session (for example, if you set two breakpoints in one request, and we launch the shell twice).
+
+If your config files define constants, functions or classes, or require other files, make sure they do those things at most once.
 
 ```php
 <?php
