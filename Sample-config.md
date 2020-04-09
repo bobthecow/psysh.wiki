@@ -94,6 +94,9 @@ return [
     // is missing one. To disable this, set `requireSemicolons` to true.
     'requireSemicolons' => true,
 
+    // Set the shell's temporary directory location. Defaults to  `/psysh` inside
+    // the system's temp dir unless explicitly overridden.
+    'runtimeDir' => __DIR__ . '/tmp',
     // Display an additional startup message. You can color and style the
     // message thanks to the Symfony Console tags. See
     // https://symfony.com/doc/current/console/coloring.html for more details.
