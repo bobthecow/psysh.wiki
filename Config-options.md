@@ -16,11 +16,7 @@
 
 PsySH uses [symfony/var-dumper](https://github.com/symfony/var-dumper)’s casters for presenting scalars, resources, arrays and objects. You can enable additional casters, or write your own! See [caster documentation](http://symfony.com/doc/current/components/var_dumper/advanced.html#casters).
 
-Default:
-
-```php
-'casters' => []
-```
+Default: `[]`
 
 </td>
 </tr>
