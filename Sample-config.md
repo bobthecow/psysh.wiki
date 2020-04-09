@@ -57,6 +57,20 @@ return [
     // Always show array indexes (even for numeric arrays).
     'forceArrayIndexes' => true,
 
+    // Override output formatting colors.
+    //
+    // Available colors:
+    //   black, red, green, yellow, blue, magenta, cyan, white and default.
+    // Available options:
+    //   bold, underscore, blink, reverse and conceal.
+    //
+    // Note that the exact effect of these colors and options on output
+    // depends on your terminal emulator application and settings.
+    'formatterStyles' => [
+        // name => [foreground, background, [options]],
+        'error' => ['black', 'red', ['bold']],
+    ],
+
     // Sets the maximum number of entries the history can contain. If set to
     // zero, the history size is unlimited.
     'historySize' => 0,
