@@ -1,26 +1,336 @@
 # 🎛 Config options
 
-|          Option         |                                                                                                                                                                                           Description                                                                                                                                                                                            |
-|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `casters`               | PsySH uses [symfony/var-dumper](https://github.com/symfony/var-dumper)’s casters for presenting scalars, resources, arrays and objects. You can enable additional casters, or write your own! See [caster documentation](http://symfony.com/doc/current/components/var_dumper/advanced.html#casters).<br/><br/>Default: `[]`                                                                     |
-| `colorMode`             | By default, output contains colors if support for them is detected. To override, use `\Psy\Configuration::COLOR_MODE_FORCED` to force colors in output, and `\Psy\Configuration::COLOR_MODE_DISABLED` to disable colors in output.<br/><br/>Default: `\Psy\Configuration::COLOR_MODE_AUTO`                                                                                                        |
-| `commands`              | While PsySH ships with a bunch of great commands, it’s possible to add your own for even more awesome. Any Psy command added here will be available in your Psy shell sessions.<br/><br/>Default: `[]`                                                                                                                                                                                           |
-| `defaultIncludes`       | "Default includes" will be included once at the beginning of every PsySH session. This is a good place to add autoloaders for your favorite libraries.<br/><br/>Default: `[]`                                                                                                                                                                                                                    |
-| `eraseDuplicates`       | If set to true, the history will not keep duplicate entries. Newest entries override oldest. This is the equivalent of the `HISTCONTROL=erasedups` setting in bash.<br/><br/>Default: `false`                                                                                                                                                                                                    |
-| `errorLoggingLevel`     | While PsySH respects the current `error_reporting` level, and doesn’t throw exceptions for all errors, it does log all errors regardless of level. Set `errorLoggingLevel` to 0 to prevent logging non-thrown errors. Set it to any valid `error_reporting` value to log only errors which match that level.<br/><br/>Default: `E_ALL`                                                           |
-| `forceArrayIndexes`     | Always show array indexes (even for numeric arrays)<br/><br/>Default: `false`                                                                                                                                                                                                                                                                                                                    |
-| `historySize`           | Sets the maximum number of entries the history can contain. If set to zero, the history size is unlimited.<br/><br/>Default: `0`                                                                                                                                                                                                                                                                 |
-| `interactiveMode`       | PsySH defaults to interactive mode in a terminal, and non-interactive mode when input is coming from a pipe. To override, use `\Psy\Configuration::INTERACTIVE_MODE_FORCED` to force interactive mode, `\Psy\Configuration::INTERACTIVE_MODE_DISABLED` to force non-interactive mode, and `\Psy\Configuration::INTERACTIVE_MODE_AUTO` to choose based on the type of connection (terminal or pipe).<br/><br/>Default: `\Psy\Configuration::INTERACTIVE_MODE_AUTO` |
-| `pager`                 | If this is not set, it falls back to `less`. It is recommended that you set up `cli.pager` in your `php.ini` with your preferred output pager.<br/><br/>_If you want to use a different pager only for Psy shell sessions, you can override it here._<br/><br/>Default: `cli.pager` ini setting                                                                   |
-| `prompt`                | Specify a custom prompt.<br/><br/>Default: `">>>"`                                                                                                                                                                                                                                                                                                                                               |
-| `requireSemicolons`     | PsySH automatically inserts semicolons at the end of input if a statement is missing one. To disable this, set `requireSemicolons` to true.<br/><br/>Default: `false`                                                                                                                                                                                                                            |
-| `runtimeDir`            | Set the shell's temporary directory location. Defaults to  `/psysh` inside the system's temp dir unless explicitly overridden.<br/><br/>Default: follows XDG runtimeDir specification.                                                                                                                                                                                                                            |
-| `startupMessage`        | Display an additional startup message. You can color and style the message thanks to the Symfony Console tags. See [coloring docs](https://symfony.com/doc/current/console/coloring.html) for more details.<br/><br/>Default: `""`                                                                                                                                                               |
-| `tabCompletion`         | You can disable tab completion if you want to. Not sure why you’d want to.<br/><br/>Default: `true`                                                                                                                                                                                                                                                                                              |
-| `tabCompletionMatchers` | You can write your own tab completion matchers, too! Here are some that enable tab completion for MongoDB database and collection names:<br/><br/>`[new \Psy\TabCompletion\Matcher\MongoClientMatcher, new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher]`<br/><br/>Default: `[]`                                                                                                              |
-| `updateCheck`           | Frequency of update checks when starting an interactive shell session. Valid options are `"always"`, `"daily"`, `"weekly"`, and `"monthly"`.<br/><br/>To disable update checks entirely, set to `"never"`.<br/><br/>Default: `"weekly"`                                                                                                                                                          |
-| `useBracketedPaste`     | Enable bracketed paste support. If you use PHP built with readline (not libedit) and a relatively modern terminal, _enable this_.<br/><br/>Default: `false`                                                                                                                                                                                                                                      |
-| `usePcntl`              | By default, PsySH will use a 'forking' execution loop if pcntl is installed. This is by far the best way to use it, but you can override the default by explicitly disabling this functionality here.<br/><br/>Default: `true`                                                                                                                                                                   |
-| `useReadline`           | PsySH uses readline if you have it installed, because interactive input is pretty awful without it. But you can explicitly disable it if you hate yourself or something.<br/><br/>If readline is disabled (or unavailable) then terminal input is subject to the line discipline provided for TTYs by the OS, which may impose a maximum line size (4096 chars in GNU/Linux, for example) with larger lines being truncated before reaching PsySH.<br/><br/>Default: `true` |
-| `useUnicode`            | PsySH uses a couple of UTF-8 characters in its own output. These can be disabled, mostly to work around code page issues. Because Windows.<br/><br/>_Note that this does not disable Unicode output in general, it just makes it so PsySH won’t output any itself._<br/><br/>Default: `true`                                                                                                     |
-| `warnOnMultipleConfigs` | If multiple versions of the same configuration or data file exist, PsySH will use the file with highest precedence, and will silently ignore all others. With this enabled, a warning will be emitted (but not an exception thrown) if multiple configuration or data files are found.<br/><br/>_This will default to true in a future release, but is false for now._<br/><br/>Default: `false` |
+<table>
+<thead>
+<tr><th>Option</th><th>Description</th></tr>
+</thead>
+
+<tbody>
+<tr>
+<td>
+
+`casters`
+
+</td>
+<td>
+
+PsySH uses [symfony/var-dumper](https://github.com/symfony/var-dumper)’s casters for presenting scalars, resources, arrays and objects. You can enable additional casters, or write your own! See [caster documentation](http://symfony.com/doc/current/components/var_dumper/advanced.html#casters).
+
+Default: `[]`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`colorMode`
+
+</td>
+<td>
+
+By default, output contains colors if support for them is detected. To override, use `\Psy\Configuration::COLOR_MODE_FORCED` to force colors in output, and `\Psy\Configuration::COLOR_MODE_DISABLED` to disable colors in output.
+
+Default: `\Psy\Configuration::COLOR_MODE_AUTO`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`commands`
+
+</td>
+<td>
+
+While PsySH ships with a bunch of great commands, it’s possible to add your own for even more awesome. Any Psy command added here will be available in your Psy shell sessions.
+
+Default: `[]`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultIncludes`
+
+</td>
+<td>
+
+"Default includes" will be included once at the beginning of every PsySH session. This is a good place to add autoloaders for your favorite libraries.
+
+Default: `[]`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`eraseDuplicates`
+
+</td>
+<td>
+
+If set to true, the history will not keep duplicate entries. Newest entries override oldest. This is the equivalent of the `HISTCONTROL=erasedups` setting in bash.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`errorLoggingLevel`
+
+</td>
+<td>
+
+While PsySH respects the current `error_reporting` level, and doesn’t throw exceptions for all errors, it does log all errors regardless of level. Set `errorLoggingLevel` to 0 to prevent logging non-thrown errors. Set it to any valid `error_reporting` value to log only errors which match that level.
+
+Default: `E_ALL`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`forceArrayIndexes`
+
+</td>
+<td>
+
+Always show array indexes (even for numeric arrays)
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`historySize`
+
+</td>
+<td>
+
+Sets the maximum number of entries the history can contain. If set to zero, the history size is unlimited.
+
+Default: `0`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`interactiveMode`
+
+</td>
+<td>
+
+PsySH defaults to interactive mode in a terminal, and non-interactive mode when input is coming from a pipe. To override, use `\Psy\Configuration::INTERACTIVE_MODE_FORCED` to force interactive mode, `\Psy\Configuration::INTERACTIVE_MODE_DISABLED` to force non-interactive mode, and `\Psy\Configuration::INTERACTIVE_MODE_AUTO` to choose based on the type of connection (terminal or pipe).
+
+Default: `\Psy\Configuration::INTERACTIVE_MODE_AUTO`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`pager`
+
+</td>
+<td>
+
+If this is not set, it falls back to `less`. It is recommended that you set up `cli.pager` in your `php.ini` with your preferred output pager.
+
+_If you want to use a different pager only for Psy shell sessions, you can override it here._
+
+Default: `cli.pager` ini setting
+
+
+</td>
+</tr>
+<tr>
+<td>
+
+`prompt`
+
+</td>
+<td>
+
+Specify a custom prompt.
+
+Default: `">>>"`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`requireSemicolons`
+
+</td>
+<td>
+
+PsySH automatically inserts semicolons at the end of input if a statement is missing one. To disable this, set `requireSemicolons` to true.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`runtimeDir`
+
+</td>
+<td>
+
+Set the shell's temporary directory location. Defaults to  `/psysh` inside the system's temp dir unless explicitly overridden.
+
+Default: follows XDG runtimeDir specification.
+
+</td>
+</tr>
+<tr>
+<td>
+
+`startupMessage`
+
+</td>
+<td>
+
+Display an additional startup message. You can color and style the message thanks to the Symfony Console tags. See [coloring docs](https://symfony.com/doc/current/console/coloring.html) for more details.
+
+Default: `""`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`tabCompletion`
+
+</td>
+<td>
+
+You can disable tab completion if you want to. Not sure why you’d want to.
+
+Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`tabCompletionMatchers`
+
+</td>
+<td>
+
+You can write your own tab completion matchers, too! Here are some that enable tab completion for MongoDB database and collection names:
+
+```php
+[
+  new \Psy\TabCompletion\Matcher\MongoClientMatcher,
+  new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher,
+]
+```
+
+Default: `[]`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`updateCheck`
+
+</td>
+<td>
+
+Frequency of update checks when starting an interactive shell session. Valid options are `"always"`, `"daily"`, `"weekly"`, and `"monthly"`.
+
+To disable update checks entirely, set to `"never"`.
+
+Default: `"weekly"`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useBracketedPaste`
+
+</td>
+<td>
+
+Enable bracketed paste support. If you use PHP built with readline (not libedit) and a relatively modern terminal, _enable this_.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`usePcntl`
+
+</td>
+<td>
+
+By default, PsySH will use a 'forking' execution loop if pcntl is installed. This is by far the best way to use it, but you can override the default by explicitly disabling this functionality here.
+
+Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useReadline`
+
+</td>
+<td>
+
+PsySH uses readline if you have it installed, because interactive input is pretty awful without it. But you can explicitly disable it if you hate yourself or something.
+
+If readline is disabled (or unavailable) then terminal input is subject to the line discipline provided for TTYs by the OS, which may impose a maximum line size (4096 chars in GNU/Linux, for example) with larger lines being truncated before reaching PsySH.
+
+Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useUnicode`
+
+</td>
+<td>
+
+PsySH uses a couple of UTF-8 characters in its own output. These can be disabled, mostly to work around code page issues. Because Windows.
+
+_Note that this does not disable Unicode output in general, it just makes it so PsySH won’t output any itself._
+
+Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`warnOnMultipleConfigs`
+
+</td>
+<td>
+
+If multiple versions of the same configuration or data file exist, PsySH will use the file with highest precedence, and will silently ignore all others. With this enabled, a warning will be emitted (but not an exception thrown) if multiple configuration or data files are found.
+
+_This will default to true in a future release, but is false for now._
+
+Default: `false`
+
+</td>
+</tr>
+</tbody>
+</table>
