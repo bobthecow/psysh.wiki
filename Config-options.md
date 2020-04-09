@@ -114,7 +114,7 @@ Default: `false`
 
 Override output formatting colors.
 
-Available colors are `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white` and `default`. Available options are `bold`, `underscore`, `blink`, `reverse` and `conceal`.
+Available colors are `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white` and `default`. Available options are `bold`, `underscore`, `blink`, `reverse` and `conceal`. See [ShellOutput::initFormatters](https://github.com/bobthecow/psysh/blob/master/src/Output/ShellOutput.php#L174-L207) for defaults.
 
 _Note that the exact effect of these colors and options on output depends on your terminal emulator application and settings._
 
