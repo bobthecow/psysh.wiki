@@ -9,3 +9,9 @@ There have been reports of PHP modules that don't play well with forking. For ex
 If you run into issues with these or other extensions, you can temporarily disable forking in PsySH via the `'usePcntl' => false` [[configuration option|Config options]], but you should also file a bug with the offending module to get it resolved.
 
 There also seems to be a bit of weirdness with process resources across forks (for example, [see #441](https://github.com/bobthecow/psysh/issues/441)). If you often use `proc_open`, disabling forking should make it work as expected.
+
+### Code reloading
+
+In PHP 5.x, install [the `runkit` extension](https://www.php.net/manual/en/book.runkit.php) to get runtime code reloading in PsySH.
+
+Unfortunately, due to limitations in PHP PsySH does not support code reloading in PHP 7.x. To pick up changes to existing code, you'll need to restart PsySH. See [more info than you ever wanted to know here](https://github.com/bobthecow/psysh/issues/416).
