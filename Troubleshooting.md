@@ -15,3 +15,7 @@ There also seems to be a bit of weirdness with process resources across forks (f
 In PHP 5.x, install [the `runkit` extension](https://www.php.net/manual/en/book.runkit.php) to get runtime code reloading in PsySH.
 
 Unfortunately, due to limitations in PHP, PsySH does not support code reloading in PHP 7.x. To pick up changes to existing code, you'll need to restart PsySH. See [more info than you ever wanted to know here](https://github.com/bobthecow/psysh/issues/416).
+
+### PsySH unexpectedly quit
+
+In Windows (MSYS2) PHP, it may be necessary to increase `max_execution_time` to prevent PsySH from exiting after 30 seconds (see [this comment for more](https://github.com/bobthecow/psysh/issues/201#issuecomment-271102248)).
