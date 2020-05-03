@@ -16,6 +16,12 @@ In PHP 5.x, install [the `runkit` extension](https://www.php.net/manual/en/book.
 
 Unfortunately, due to limitations in PHP, PsySH does not support code reloading in PHP 7.x. To pick up changes to existing code, you'll need to restart PsySH. See [more info than you ever wanted to know here](https://github.com/bobthecow/psysh/issues/416).
 
+### Debugging a web request
+
+PsySH doesn't ([yet?](https://github.com/bobthecow/psysh/issues/121)) support debugging Apache or Nginx requests. In order to debug a web request, you need to serve your app using [the CLI SAPI built-in web server](http://php.net/manual/en/features.commandline.webserver.php).
+
+If you're feeling ambitious, open a pull request for providing [a web debugging UI](https://github.com/bobthecow/psysh/issues/505) or a [remote PsySH debugger](https://github.com/bobthecow/psysh/issues/121) 🙂
+
 ### PsySH unexpectedly quit
 
 In Windows (MSYS2) PHP, it may be necessary to increase `max_execution_time` to prevent PsySH from exiting after 30 seconds (see [this comment for more](https://github.com/bobthecow/psysh/issues/201#issuecomment-271102248)).
