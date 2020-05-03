@@ -19,3 +19,9 @@ Unfortunately, due to limitations in PHP, PsySH does not support code reloading 
 ### PsySH unexpectedly quit
 
 In Windows (MSYS2) PHP, it may be necessary to increase `max_execution_time` to prevent PsySH from exiting after 30 seconds (see [this comment for more](https://github.com/bobthecow/psysh/issues/201#issuecomment-271102248)).
+
+### Unicode is gibberish on Windows
+
+Yeah 😕
+
+[See #299 for some things to try](https://github.com/bobthecow/psysh/issues/299).
