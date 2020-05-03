@@ -71,3 +71,4 @@ If you call the shortcut `eval(\Psy\sh())` from inside a class context, you’ll
  * [[⏳ Managing history|History]]
  * [[💲 System shell integration|Shell integration]]
  * [[🎥 Tutorials & guides|Tutorials]]
+ * [[🐛 Troubleshooting|Troubleshooting]]
