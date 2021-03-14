@@ -380,5 +380,19 @@ Default: `false`
 
 </td>
 </tr>
+<tr>
+<td>
+
+`yolo`
+
+</td>
+<td>
+
+Run PsySH without input validation. You don't want this.
+
+Default: `false`
+
+</td>
+</tr>
 </tbody>
 </table>
