@@ -162,6 +162,27 @@ Default: `\Psy\Configuration::INTERACTIVE_MODE_AUTO`
 <tr>
 <td>
 
+`matchers`
+
+</td>
+<td>
+
+You can write your own tab completion matchers, too! Here are some that enable tab completion for MongoDB database and collection names:
+
+```php
+[
+  new \Psy\TabCompletion\Matcher\MongoClientMatcher,
+  new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher,
+]
+```
+
+Default: `[]`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `pager`
 
 </td>
@@ -243,27 +264,6 @@ Default: follows XDG runtimeDir specification.
 Display an additional startup message. You can color and style the message thanks to the Symfony Console tags. See [coloring docs](https://symfony.com/doc/current/console/coloring.html) for more details.
 
 Default: `""`
-
-</td>
-</tr>
-<tr>
-<td>
-
-`tabCompletionMatchers`
-
-</td>
-<td>
-
-You can write your own tab completion matchers, too! Here are some that enable tab completion for MongoDB database and collection names:
-
-```php
-[
-  new \Psy\TabCompletion\Matcher\MongoClientMatcher,
-  new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher,
-]
-```
-
-Default: `[]`
 
 </td>
 </tr>
