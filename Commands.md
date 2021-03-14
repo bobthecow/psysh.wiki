@@ -19,7 +19,7 @@ Variables:
 In the extremely unlikely case that your command name conflicts with some PHP code you actually want to run, you can prefix your input with a semicolon to prevent commands from running:
 
 ```
->>> define('help', 'HELP ME!')
+>>> const help = 'HELP ME!'
 => true
 >>> help
   help       Show a list of commands. Type `help [foo]` for information about [foo].      Aliases: ?
