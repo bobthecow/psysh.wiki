@@ -193,6 +193,20 @@ Default: `">>>"`
 <tr>
 <td>
 
+`rawOutput`
+
+</td>
+<td>
+
+Print `var_export`-style return values. This is set by the `--raw-output` (`-r`) flag, and really only makes sense when non-interactive, e.g. executing stdin.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `requireSemicolons`
 
 </td>
