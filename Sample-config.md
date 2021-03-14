@@ -83,6 +83,13 @@ return [
     //   \Psy\Configuration::INTERACTIVE_MODE_AUTO to choose by connection type
     'interactiveMode' => \Psy\Configuration::INTERACTIVE_MODE_FORCED,
 
+    // You can write your own tab completion matchers, too! Here are some that
+    // enable tab completion for MongoDB database and collection names:
+    'matchers' => [
+        new \Psy\TabCompletion\Matcher\MongoClientMatcher,
+        new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher,
+    ],
+
     // If this is not set, it falls back to `less`. It is recommended that you
     // set up `cli.pager` in your `php.ini` with your preferred output pager.
     'pager' => 'more',
@@ -90,11 +97,17 @@ return [
     // Specify a custom prompt.
     'prompt' => '>>>',
 
+    // Print var_export-style return values.
+    //
+    // This is set by the --raw-output (-r) flag, and really only makes sense
+    // when non-interactive, e.g. executing stdin.
+    'rawOutput' => false,
+
     // PsySH automatically inserts semicolons at the end of input if a statement
     // is missing one. To disable this, set `requireSemicolons` to true.
     'requireSemicolons' => true,
 
-    // Set the shell's temporary directory location. Defaults to  `/psysh` inside
+    // Set the shell's temporary directory location. Defaults to `/psysh` inside
     // the system's temp dir unless explicitly overridden.
     'runtimeDir' => __DIR__ . '/tmp',
 
@@ -102,17 +115,6 @@ return [
     // message thanks to the Symfony Console tags. See
     // https://symfony.com/doc/current/console/coloring.html for more details.
     'startupMessage' => sprintf('<info>%s</info>', shell_exec('uptime')),
-
-    // You can disable tab completion if you want to. Not sure why you'd
-    // want to.
-    'tabCompletion' => true,
-
-    // You can write your own tab completion matchers, too! Here are some that
-    // enable tab completion for MongoDB database and collection names:
-    'tabCompletionMatchers' => [
-        new \Psy\TabCompletion\Matcher\MongoClientMatcher,
-        new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher,
-    ],
 
     // Frequency of update checks when starting an interactive shell session.
     // Valid options are "always", "daily", "weekly", and "monthly".
@@ -139,6 +141,10 @@ return [
     // lines being truncated before reaching PsySH.
     'useReadline' => true,
 
+    // You can disable tab completion if you want to. Not sure why you'd
+    // want to.
+    'useTabCompletion' => true,
+
     // PsySH uses a couple of UTF-8 characters in its own output. These can be
     // disabled, mostly to work around code page issues. Because Windows.
     // 
@@ -163,5 +169,8 @@ return [
     //
     // This will default to true in a future release, but is false for now.
     'warnOnMultipleConfigs' => true,
+
+    // Run PsySH without input validation. You don't want to set this to true.
+    'yolo' => false,
 ];
 ```
