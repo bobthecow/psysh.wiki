@@ -16,7 +16,7 @@
  * MediaWiki: [`php maintenance/shell.php`](https://www.mediawiki.org/wiki/Manual:Shell.php)
  * Pantheon CLI: [`terminus cli console`](https://github.com/pantheon-systems/terminus)
  * Phalcon: [`phalcon console`](https://docs.phalcon.io/4.0/en/devtools)
- * PhpStorm/IDEA: [`Laravel Tinker`](https://plugins.jetbrains.com/plugin/14957-laravel-tinker)
+ * PhpStorm/IntelliJ IDEA: [`Laravel Tinker`](https://plugins.jetbrains.com/plugin/14957-laravel-tinker)
  * SilverStripe: [`sliver`](https://github.com/littlegiant/sliver)
  * Symfony: [PsyshBundle](https://github.com/theofidry/PsyshBundle), [symfony-repl](https://github.com/luxifer/symfony-repl)
  * WordPress: [`wp-cli shell`](https://github.com/wp-cli/shell-command)
