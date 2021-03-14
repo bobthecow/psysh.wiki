@@ -249,20 +249,6 @@ Default: `""`
 <tr>
 <td>
 
-`tabCompletion`
-
-</td>
-<td>
-
-You can disable tab completion if you want to. Not sure why you’d want to.
-
-Default: `true`
-
-</td>
-</tr>
-<tr>
-<td>
-
 `tabCompletionMatchers`
 
 </td>
@@ -336,6 +322,20 @@ Default: `true`
 PsySH uses readline if you have it installed, because interactive input is pretty awful without it. But you can explicitly disable it if you hate yourself or something.
 
 If readline is disabled (or unavailable) then terminal input is subject to the line discipline provided for TTYs by the OS, which may impose a maximum line size (4096 chars in GNU/Linux, for example) with larger lines being truncated before reaching PsySH.
+
+Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useTabCompletion`
+
+</td>
+<td>
+
+You can disable tab completion if you want to. Not sure why you’d want to.
 
 Default: `true`
 
