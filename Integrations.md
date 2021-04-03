@@ -7,7 +7,7 @@
  * CiviCRM: [`cv cli`](https://github.com/civicrm/cv)
  * CodeIgniter: [`craftsman console`](https://ci-craftsman.github.io/documentation/)
  * Composer: [`composer repl`](https://github.com/ramsey/composer-repl)
- * Drupal: [`drush php`](http://drushcommands.com/drush-8x/core/core-cli/), [`drupal shell`](https://hechoendrupal.gitbooks.io/drupal-console/content/en/commands/shell.html)
+ * Drupal: [`drush php`](https://www.drush.org/latest/commands/php_cli/), [`drupal shell`](https://hechoendrupal.gitbooks.io/drupal-console/content/en/commands/shell.html)
  * Emacs: [`psysh.el`](https://github.com/emacs-php/psysh.el)
  * eZ Publish: [`ezsh`](https://github.com/lolautruche/ezsh)
  * Jupyter: [Jupyter-PHP](https://github.com/Litipk/Jupyter-PHP)
