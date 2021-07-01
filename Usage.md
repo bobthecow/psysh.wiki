@@ -17,7 +17,6 @@ From here, you can type PHP code and see the result interactively:
 ...     $result = $x * 5;
 ...     return $result;
 ... }
-=> null
 >>> timesFive(10);
 => 50
 >>>
