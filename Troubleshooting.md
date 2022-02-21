@@ -8,6 +8,8 @@ There have been reports of PHP modules that don't play well with forking. For ex
 
 If you run into issues with these or other extensions, you can temporarily disable forking in PsySH via the `'usePcntl' => false` [[configuration option|Config options]], but you should also file a bug with the offending module to get it resolved.
 
+The `mysqli` library can lose connections when forking ([see #667](https://github.com/bobthecow/psysh/issues/677)). Disabling `usePcntl` should resolve any issues with the `mysqli` library.
+
 There also seems to be a bit of weirdness with process resources across forks (for example, [see #441](https://github.com/bobthecow/psysh/issues/441)). If you often use `proc_open`, disabling forking should make it work as expected.
 
 ### Code reloading
