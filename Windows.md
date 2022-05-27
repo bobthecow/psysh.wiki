@@ -4,7 +4,7 @@ If you are user of Windows you need to know how integrate PsySH without troubles
 
 PsySH can be used in some terminal emulators, shells, Unix-like environments, this is a list of all knowed:
 
-## [Cygwin](https://linkify.me/eUG4KbB)
+## [Cygwin](https://www.cygwin.com/)
 
 Cygwin works correctly with PsySH if you use the correct PHP binary(doesn't work with the PHP binary for Windows), please install this binary from [cygwin package's](https://cygwin.com/cgi-bin2/package-grep.cgi?grep=php&arch=x86_64).
 
