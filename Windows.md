@@ -16,7 +16,7 @@ You can use the setup installer to search and install the PHP or use [apt-cyg](h
 
 ```$ apt-cyg install php_mbstring php_json php_tokenizer php_posix```
 
-## [Cmder](http://cmder.net/)
+## [Cmder](https://cmder.app/)
 
 Cmder is different to Cygwin because works with the PHP binary to Windows without problems.
 
