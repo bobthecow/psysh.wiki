@@ -107,24 +107,29 @@ Default: `false`
 <tr>
 <td>
 
-`formatterStyles`
+`formatterStyles` (deprecated)
 
 </td>
 <td>
 
-Override output formatting colors.
-
-Available colors are `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white` and `default`. Available options are `bold`, `underscore`, `blink`, `reverse` and `conceal`. See [ShellOutput::initFormatters](https://github.com/bobthecow/psysh/blob/master/src/Output/ShellOutput.php#L174-L207) for defaults.
-
-_Note that the exact effect of these colors and options on output depends on your terminal emulator application and settings._
-
-If you're having a hard time seeing error messages in your terminal try:
+Override output formatting colors. These have been replaced by [[🎨 Themes|Themes]]. To migrate existing settings change them from `formatterStyles`:
 
 ```php
 'formatterStyles' => [
   // name => [foreground, background, [options]],
   'error' => ['black', 'red', ['bold']],
-]
+],
+```
+
+… to custom `theme` styles:
+
+```php
+'theme' => [
+  'styles' => [
+    // name => [foreground, background, [options]],
+    'error' => ['black', 'red', ['bold']],
+  ],
+],
 ```
 
 Default: `[]`
@@ -264,6 +269,26 @@ Default: follows XDG runtimeDir specification.
 Display an additional startup message. You can color and style the message thanks to the Symfony Console tags. See [coloring docs](https://symfony.com/doc/current/console/coloring.html) for more details.
 
 Default: `""`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`theme`
+
+</td>
+<td>
+
+PsySH supports output themes, which control prompt strings, formatter styles and colors, and compact output.
+
+Available options are `modern`, `compact`, `classic` or a custom theme. See  * [[🎨 Themes|Themes]] for more info.
+
+```php
+'theme' => 'modern',
+```
+
+Default: `"modern"`
 
 </td>
 </tr>

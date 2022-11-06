@@ -20,7 +20,7 @@ return [
 
     // By default, output contains colors if support for them is detected. To
     // override, use:
-    // 
+    //
     //   \Psy\Configuration::COLOR_MODE_FORCED to force colors
     //   \Psy\Configuration::COLOR_MODE_DISABLED to disable colors
     //   \Psy\Configuration::COLOR_MODE_AUTO to detect terminal support
@@ -56,20 +56,6 @@ return [
 
     // Always show array indexes (even for numeric arrays).
     'forceArrayIndexes' => true,
-
-    // Override output formatting colors.
-    //
-    // Available colors:
-    //   black, red, green, yellow, blue, magenta, cyan, white and default.
-    // Available options:
-    //   bold, underscore, blink, reverse and conceal.
-    //
-    // Note that the exact effect of these colors and options on output
-    // depends on your terminal emulator application and settings.
-    'formatterStyles' => [
-        // name => [foreground, background, [options]],
-        'error' => ['black', 'red', ['bold']],
-    ],
 
     // Sets the maximum number of entries the history can contain. If set to
     // zero, the history size is unlimited.
@@ -116,6 +102,44 @@ return [
     // https://symfony.com/doc/current/console/coloring.html for more details.
     'startupMessage' => sprintf('<info>%s</info>', shell_exec('uptime')),
 
+    // PsySH supports output themes, which control prompt strings, formatter
+    // styles and colors, and compact output.
+    //
+    // There are three built-in themes: `modern`, `compact` or `classic`, which
+    // can be specified directly:
+    //
+    //   'theme' => 'classic'
+    'theme' => [
+        // Use compact output. This can also be set by the --compact flag.
+        'compact' => true,
+
+        // The standard input prompt.
+        'prompt' => '> ',
+
+        // The input prompt used for multi-line input continuation.
+        'bufferPrompt' => '. ',
+
+        // Output prefix indicating lines replayed from history.
+        'replayPrompt' => '- ',
+
+        // Output prefix indicating the evaluated input's return value.
+        'returnValue' => '= ',
+
+        // Override theme formatting colors.
+        //
+        // Available colors:
+        //   black, red, green, yellow, blue, magenta, cyan, white and default.
+        // Available options:
+        //   bold, underscore, blink, reverse and conceal.
+        //
+        // Note that the exact effect of these colors and options on output
+        // depends on your terminal emulator application and settings.
+        'styles' => [
+            // name => [foreground, background, [options]],
+            'error' => ['black', 'red', ['bold']],
+        ],
+    ],
+
     // Frequency of update checks when starting an interactive shell session.
     // Valid options are "always", "daily", "weekly", and "monthly".
     //
@@ -147,7 +171,7 @@ return [
 
     // PsySH uses a couple of UTF-8 characters in its own output. These can be
     // disabled, mostly to work around code page issues. Because Windows.
-    // 
+    //
     // Note that this does not disable Unicode output in general, it just makes
     // it so PsySH won't output any itself.
     'useUnicode' => true,
@@ -160,7 +184,7 @@ return [
     //   \Psy\Configuration::VERBOSITY_VERBOSE
     //   \Psy\Configuration::VERBOSITY_VERY_VERBOSE
     //   \Psy\Configuration::VERBOSITY_DEBUG
-    'verbosity' => \Psy\Configuration::VERBOSITY_VERBOSE, 
+    'verbosity' => \Psy\Configuration::VERBOSITY_VERBOSE,
 
     // If multiple versions of the same configuration or data file exist, PsySH
     // will use the file with highest precedence, and will silently ignore all

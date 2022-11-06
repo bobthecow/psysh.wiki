@@ -1,4 +1,4 @@
-## [[🏠 Home|Home]] 
+## [[🏠 Home|Home]]
 
 ### [[💾 Installation|Installation]]
  * [[📕 PHP manual installation|PHP manual]]
@@ -15,6 +15,7 @@
 
 ### [[🛠 Configuration|Configuration]]
  * [[🎛 Config options|Config options]]
+ * [[🎨 Themes|Themes]]
  * [[📄 Sample config file|Sample config]]
 
 ### [[🔌 Integrations|Integrations]]
