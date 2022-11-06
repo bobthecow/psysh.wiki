@@ -1,4 +1,4 @@
-# 🎛 Themes
+# 🎨 Themes
 
 PsySH supports output themes, which control prompt strings, formatter styles and colors, and compact output.
 
