@@ -282,7 +282,7 @@ Default: `""`
 
 PsySH supports output themes, which control prompt strings, formatter styles and colors, and compact output.
 
-Available options are `modern`, `compact`, `classic` or a custom theme. See  * [[🎨 Themes|Themes]] for more info.
+Available options are `modern`, `compact`, `classic` or a custom theme. See [[🎨 Themes|Themes]] for more info.
 
 ```php
 'theme' => 'modern',
