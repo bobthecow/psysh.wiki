@@ -205,14 +205,24 @@ Default: `cli.pager` ini setting
 <tr>
 <td>
 
-`prompt`
+`prompt` (deprecated)
 
 </td>
 <td>
 
-Specify a custom prompt.
+Specify a custom prompt. This has been replaced by [[🎨 Themes|Themes]]. To migrate existing settings change this from `prompt`:
 
-Default: `">>>"`
+```php
+'prompt' => '$> ',
+```
+
+… to custom `theme` configuration:
+
+```php
+'theme' => [
+  'prompt' => '$> ',
+],
+```
 
 </td>
 </tr>
