@@ -34,6 +34,12 @@ Installation with PHIVE is also supported.
 sudo phive install -g bobthecow/psysh
 ```
 
+Homebrew users can install via Homebrew.
+
+```bash
+brew install psysh
+```
+
 ## More installation info
 
  * [[📕 PHP manual installation|PHP manual]]
