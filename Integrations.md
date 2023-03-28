@@ -3,8 +3,9 @@
 ### As Seen On…
 
  * Blink: [`blink shell`](https://github.com/bixuehujin/blink/blob/master/docs/en/5-2-development.md)
- * CakePHP: [`cake console`](http://book.cakephp.org/3.0/en/console-and-shells/repl.html)
+ * CakePHP: [`cake console`](https://book.cakephp.org/4/en/console-commands/repl.html)
  * CiviCRM: [`cv cli`](https://github.com/civicrm/cv)
+ * Codeception: [`$I->pause()`](https://codeception.com/docs/Debugging#Pause)
  * CodeIgniter: [`craftsman console`](https://ci-craftsman.github.io/documentation/)
  * Composer: [`composer repl`](https://github.com/ramsey/composer-repl)
  * Drupal: [`drush php`](https://www.drush.org/latest/commands/php_cli/), [`drupal console shell`](https://drupalconsole.com/docs/en/commands/shell)
@@ -17,6 +18,7 @@
  * Pantheon CLI: [`terminus cli console`](https://github.com/pantheon-systems/terminus)
  * Phalcon: [`phalcon console`](https://docs.phalcon.io/4.0/en/devtools)
  * PhpStorm/IntelliJ IDEA: [`Laravel Tinker`](https://plugins.jetbrains.com/plugin/14957-laravel-tinker)
+ * Roach: [`php vendor/bin/roach`](https://roach-php.dev/docs/repl)
  * SilverStripe: [`sliver`](https://github.com/littlegiant/sliver)
  * Symfony: [PsyshBundle](https://github.com/theofidry/PsyshBundle), [symfony-repl](https://github.com/luxifer/symfony-repl)
  * WordPress: [`wp-cli shell`](https://github.com/wp-cli/shell-command)
