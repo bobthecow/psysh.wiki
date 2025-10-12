@@ -9,6 +9,7 @@ PsySH is a runtime developer console, interactive debugger and [REPL](https://en
  * <a class="internal present" href="/bobthecow/psysh/wiki/Windows"><img src="https://user-images.githubusercontent.com/53660/40878809-407e8368-664b-11e8-8455-f11602c41dfe.png" width="18"> Windows</a>
 
 ### [[🖥 Usage|Usage]]
+ * [[🎚 Command line options|CLI options]]
  * [[✨ Magic variables|Magic variables]]
  * [[⏳ Managing history|History]]
  * [[💲 System shell integration|Shell integration]]

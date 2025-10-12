@@ -66,6 +66,7 @@ If you call the shortcut `eval(\Psy\sh())` from inside a class context, you’ll
 
 ## More usage info
 
+ * [[🎚 Command line options|CLI options]]
  * [[✨ Magic variables|Magic variables]]
  * [[⏳ Managing history|History]]
  * [[💲 System shell integration|Shell integration]]
