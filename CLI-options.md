@@ -1,4 +1,4 @@
-# 🎚 Command Line Options
+# ⌨️ Command Line Options
 
 PsySH supports several command line flags to control its behavior when starting a shell session.
 

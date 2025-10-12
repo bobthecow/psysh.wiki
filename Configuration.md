@@ -86,5 +86,5 @@ if (\function_exists('somethingAwesome') {
 
 ## More configuration info
 
- * [[🎛 Config options|Config options]]
+ * [[⚙️ Config options|Config options]]
  * [[📄 Sample config file|Sample config]]

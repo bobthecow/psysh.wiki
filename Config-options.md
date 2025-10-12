@@ -1,4 +1,4 @@
-# 🎛 Config options
+# ⚙️ Config options
 
 <table>
 <thead>
