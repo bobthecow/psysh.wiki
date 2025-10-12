@@ -186,6 +186,27 @@ return [
     //   \Psy\Configuration::VERBOSITY_DEBUG
     'verbosity' => \Psy\Configuration::VERBOSITY_VERBOSE,
 
+    // Enable autoload warming to improve command support and tab completion.
+    // When enabled PsySH will pre-load classes at startup, making them
+    // available to tab completion and commands like `ls`, `doc` and `show`.
+    //
+    // If `true`, this is equivalent to the `--warm-autoload` command line flag.
+    'warmAutoload' => [
+        'includeVendor' => true, // Include vendor packages
+        'includeTests' => true,  // Include test classes
+
+        // Include (or exclude) specific namespaces
+        'includeNamespaces' => ['App\\', 'Lib\\'],
+        'excludeNamespaces' => ['App\\Legacy\\'],
+
+        // Include (or exclude) specific vendor namespaces
+        'includeVendorNamespaces' => ['Symfony\\Component\\', 'Doctrine\\'],
+        'excludeVendorNamespaces' => ['Symfony\\VarDumper\\'],
+
+        // Custom warmers can be implemented via `AutoloadWarmerInterface`
+        'warmers' => [new MyCustomWarmer()],
+    ],
+
     // If multiple versions of the same configuration or data file exist, PsySH
     // will use the file with highest precedence, and will silently ignore all
     // others. With this enabled, a warning will be emitted (but not an
