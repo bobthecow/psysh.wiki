@@ -23,6 +23,20 @@ Default: `[]`
 <tr>
 <td>
 
+`codeCleaner`
+
+</td>
+<td>
+
+Provide a custom CodeCleaner instance or configuration to modify how user input is validated and transformed before execution. This is an advanced option for customizing PsySH's code transformation pipeline.
+
+Default: Default CodeCleaner with standard passes
+
+</td>
+</tr>
+<tr>
+<td>
+
 `colorMode`
 
 </td>
@@ -42,9 +56,37 @@ Default: `\Psy\Configuration::COLOR_MODE_AUTO`
 </td>
 <td>
 
-While PsySH ships with a bunch of great commands, it’s possible to add your own for even more awesome. Any Psy command added here will be available in your Psy shell sessions.
+While PsySH ships with a bunch of great commands, it's possible to add your own for even more awesome. Any Psy command added here will be available in your Psy shell sessions.
 
 Default: `[]`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`configDir`
+
+</td>
+<td>
+
+Override the configuration directory location. By default, PsySH follows the XDG Base Directory specification (`~/.config/psysh` on Unix-like systems, `%APPDATA%\PsySH` on Windows).
+
+Default: follows XDG specification
+
+</td>
+</tr>
+<tr>
+<td>
+
+`dataDir`
+
+</td>
+<td>
+
+Override the data directory location where PsySH stores history and other persistent data. By default, follows the XDG Base Directory specification (`~/.local/share/psysh` on Unix-like systems, `%APPDATA%\PsySH` on Windows).
+
+Default: follows XDG specification
 
 </td>
 </tr>
@@ -167,6 +209,20 @@ Default: `\Psy\Configuration::INTERACTIVE_MODE_AUTO`
 <tr>
 <td>
 
+`manualDbFile`
+
+</td>
+<td>
+
+Override the location of the PHP manual database file used by the `doc` command. By default, this is stored in the data directory.
+
+Default: `{dataDir}/php_manual.sqlite`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `matchers`
 
 </td>
@@ -279,6 +335,24 @@ Default: follows XDG runtimeDir specification.
 Display an additional startup message. You can color and style the message thanks to the Symfony Console tags. See [coloring docs](https://symfony.com/doc/current/console/coloring.html) for more details.
 
 Default: `""`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`strictTypes`
+
+</td>
+<td>
+
+Enforce strict types by default. When enabled, all code executed in PsySH will run with `declare(strict_types=1)` behavior.
+
+```php
+'strictTypes' => true,
+```
+
+Default: `false`
 
 </td>
 </tr>

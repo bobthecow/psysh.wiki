@@ -89,7 +89,7 @@ Help:
 * `show` — Show the code for an object, class, constant, method or property.
 * `sudo` — Evaluate PHP code, bypassing visibility restrictions.
 * `throw-up` — Throw an exception out of the Psy Shell.
-* `timeit` — Profiles with a timer. 
+* `timeit` — Profiles with a timer.
 * `trace` — Show the current call stack.
 * `whereami` — Show where you are in the code.
 * `wtf` — Show the backtrace of the most recent exception.

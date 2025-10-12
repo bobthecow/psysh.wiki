@@ -26,6 +26,11 @@ return [
     //   \Psy\Configuration::COLOR_MODE_AUTO to detect terminal support
     'colorMode' => \Psy\Configuration::COLOR_MODE_FORCED,
 
+    // Provide a custom CodeCleaner instance or configuration to modify how user
+    // input is validated and transformed before execution. This is an advanced
+    // option for customizing PsySH's code transformation pipeline.
+    // 'codeCleaner' => $myCustomCodeCleaner,
+
     // While PsySH ships with a bunch of great commands, it's possible to add
     // your own for even more awesome. Any Psy command added here will be
     // available in your Psy shell sessions.
@@ -36,6 +41,16 @@ return [
         // if you want to play :)
         new \Psy\Command\ParseCommand,
     ],
+
+    // Override the configuration directory location. By default, PsySH follows
+    // the XDG Base Directory specification (~/.config/psysh on Unix-like
+    // systems, %APPDATA%\PsySH on Windows).
+    // 'configDir' => __DIR__ . '/config',
+
+    // Override the data directory location where PsySH stores history and other
+    // persistent data. By default, follows the XDG Base Directory specification
+    // (~/.local/share/psysh on Unix-like systems, %APPDATA%\PsySH on Windows).
+    // 'dataDir' => __DIR__ . '/data',
 
     // "Default includes" will be included once at the beginning of every PsySH
     // session. This is a good place to add autoloaders for your favorite
@@ -69,6 +84,10 @@ return [
     //   \Psy\Configuration::INTERACTIVE_MODE_AUTO to choose by connection type
     'interactiveMode' => \Psy\Configuration::INTERACTIVE_MODE_FORCED,
 
+    // Override the location of the PHP manual database file used by the `doc`
+    // command. By default, this is stored in the data directory.
+    // 'manualDbFile' => __DIR__ . '/data/php_manual.sqlite',
+
     // You can write your own tab completion matchers, too! Here are some that
     // enable tab completion for MongoDB database and collection names:
     'matchers' => [
@@ -101,6 +120,10 @@ return [
     // message thanks to the Symfony Console tags. See
     // https://symfony.com/doc/current/console/coloring.html for more details.
     'startupMessage' => sprintf('<info>%s</info>', shell_exec('uptime')),
+
+    // Enforce strict types by default. When enabled, all code executed in PsySH
+    // will run with `declare(strict_types=1)` behavior.
+    'strictTypes' => false,
 
     // PsySH supports output themes, which control prompt strings, formatter
     // styles and colors, and compact output.
