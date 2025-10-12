@@ -6,7 +6,7 @@ PsySH functions as a <abbr title="Read-Eval-Print Loop">REPL</abbr> for PHP righ
 
 ```
 ~ $ ./psysh
-Psy Shell v0.1.0-dev (PHP 5.4.9-4ubuntu2.2 — cli) by Justin Hileman
+Psy Shell v0.12.x (PHP 8.x.x — cli) by Justin Hileman
 >>>
 ```
 
