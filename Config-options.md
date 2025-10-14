@@ -202,7 +202,7 @@ Default: `0`
 
 Automatically add use statements for unqualified class references. When you reference a class by its short name (e.g., `User`) and there's exactly one match in configured namespaces, PsySH automatically adds the use statement.
 
-Works great with `warmAutoload` to make class references feel natural.
+Works great with `warmAutoload` to make class references feel natural. The `ls`, `doc`, and `show` commands also benefit from implicit use statements, resolving short class names the same way your code does.
 
 ```php
 'implicitUse' => [
@@ -518,7 +518,7 @@ Default: `\Psy\Configuration::VERBOSITY_NORMAL`
 </td>
 <td>
 
-Enable autoload warming to improve command support and tab completion. When enabled PsySH will pre-load classes at startup, making them available to tab completion and commands like `ls`, `doc` and `show`.
+Enable autoload warming to improve command support and tab completion. When enabled PsySH will pre-load classes at startup, making them available to tab completion and the namespace-aware `ls`, `doc` and `show` commands.
 
 This is equivalent to the `--warm-autoload` command line flag.
 

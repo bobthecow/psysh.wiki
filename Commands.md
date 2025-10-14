@@ -74,7 +74,6 @@ Help:
 >>>
 ```
 
-
 ### Built-in commands
 
 * `buffer` — Show (or clear) the contents of the code input buffer.
@@ -93,3 +92,17 @@ Help:
 * `trace` — Show the current call stack.
 * `whereami` — Show where you are in the code.
 * `wtf` — Show the backtrace of the most recent exception.
+
+#### Namespace-aware commands
+
+The `ls`, `doc`, and `show` commands resolve class names using the current namespace and use statements, just like code execution does. This means you can reference classes by their short name:
+
+```php
+>>> namespace App\Models;
+>>> use Illuminate\Database\Eloquent\Model as EloquentModel;
+>>> doc User            // Resolves to App\Models\User
+>>> show EloquentModel  // Resolves to Illuminate\Database\Eloquent\Model
+>>> ls Model            // Lists members of Illuminate\Database\Eloquent\Model
+```
+
+Combine with `warmAutoload` and `implicitUse` configuration for the best experience!
