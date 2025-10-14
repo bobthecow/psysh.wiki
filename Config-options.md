@@ -195,6 +195,29 @@ Default: `0`
 <tr>
 <td>
 
+`implicitUse`
+
+</td>
+<td>
+
+Automatically add use statements for unqualified class references. When you reference a class by its short name (e.g., `User`) and there's exactly one match in configured namespaces, PsySH automatically adds the use statement.
+
+Works great with `warmAutoload` to make class references feel natural.
+
+```php
+'implicitUse' => [
+    'includeNamespaces' => ['App\\'],
+    'excludeNamespaces' => ['App\\Legacy\\'],
+],
+```
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `interactiveMode`
 
 </td>
