@@ -87,6 +87,24 @@ Install a newer version if available. Only works when PsySH is installed as a PH
 
 </td>
 </tr>
+<tr>
+<td>
+
+`--update-manual`
+
+</td>
+<td>
+
+Download and install the latest PHP manual. Preserves the currently selected language.
+
+**Example:**
+```bash
+psysh --update-manual
+psysh --update-manual=fr  # Switch language
+```
+
+</td>
+</tr>
 
 <tr><td colspan="2">
 

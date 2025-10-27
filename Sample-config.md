@@ -94,6 +94,21 @@ return [
     //   \Psy\Configuration::INTERACTIVE_MODE_AUTO to choose by connection type
     'interactiveMode' => \Psy\Configuration::INTERACTIVE_MODE_FORCED,
 
+    // Log user input, commands, and executed code to a PSR-3 compatible logger
+    // or callback. Useful for audit trails and debugging.
+    'logging' => [
+        'logger' => $myPsrLogger,
+        'level' => [
+            'input'   => 'info',   // User code input
+            'command' => 'info',   // PsySH commands (ls, doc, etc.)
+            'execute' => 'debug',  // Cleaned code before execution
+        ],
+    ],
+    // Or use a simple callback:
+    // 'logging' => function ($kind, $data) {
+    //     file_put_contents('/tmp/psysh.log', "[$kind] $data\n", FILE_APPEND);
+    // },
+
     // Override the location of the PHP manual database file used by the `doc`
     // command. By default, this is stored in the data directory.
     // 'manualDbFile' => __DIR__ . '/data/php_manual.sqlite',
@@ -178,6 +193,10 @@ return [
     //
     // To disable update checks entirely, set to "never".
     'updateCheck' => 'daily',
+
+    // Frequency of PHP manual update checks.
+    // Valid options are "always", "daily", "weekly", "monthly", and "never".
+    'updateManualCheck' => 'weekly',
 
     // Enable bracketed paste support. If you use PHP built with readline
     // (not libedit) and a relatively modern terminal, enable this.

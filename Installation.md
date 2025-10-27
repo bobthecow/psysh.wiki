@@ -42,5 +42,5 @@ brew install psysh
 
 ## More installation info
 
- * [[📕 PHP manual installation|PHP manual]]
- * [[Windows|🤓 Windows]]
+ * [[📕 PHP manual|PHP manual]]
+ * [[🤓 Windows|Windows]]

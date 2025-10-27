@@ -232,6 +232,46 @@ Default: `\Psy\Configuration::INTERACTIVE_MODE_AUTO`
 <tr>
 <td>
 
+`logging`
+
+</td>
+<td>
+
+Log user input, commands, and executed code to a PSR-3 compatible logger or callback. Useful for audit trails and debugging.
+
+```php
+// Simple callback
+'logging' => function ($kind, $data) {
+    file_put_contents('/tmp/psysh.log', "[$kind] $data\n", FILE_APPEND);
+},
+
+// PSR-3 logger with defaults (input=info, command=info, execute=debug)
+'logging' => $psrLogger,
+
+// Set a single log level for everything
+'logging' => [
+    'logger' => $psrLogger,
+    'level' => 'info',
+],
+
+// Granular control per event type
+'logging' => [
+    'logger' => $psrLogger,
+    'level' => [
+        'input'   => 'info',   // User code input
+        'command' => false,    // Disable command logging
+        'execute' => 'debug',  // Cleaned code before execution
+    ],
+],
+```
+
+Default: `false` (logging disabled)
+
+</td>
+</tr>
+<tr>
+<td>
+
 `manualDbFile`
 
 </td>
@@ -410,6 +450,24 @@ Default: `"modern"`
 Frequency of update checks when starting an interactive shell session. Valid options are `"always"`, `"daily"`, `"weekly"`, and `"monthly"`.
 
 To disable update checks entirely, set to `"never"`.
+
+Default: `"weekly"`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`updateManualCheck`
+
+</td>
+<td>
+
+Frequency of PHP manual update checks. Valid options are `"always"`, `"daily"`, `"weekly"`, `"monthly"`, and `"never"`.
+
+```php
+'updateManualCheck' => 'monthly',
+```
 
 Default: `"weekly"`
 

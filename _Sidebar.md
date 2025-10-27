@@ -1,7 +1,7 @@
 ## [[🏠 Home|Home]]
 
 ### [[💾 Installation|Installation]]
- * [[📕 PHP manual installation|PHP manual]]
+ * [[📕 PHP manual|PHP manual]]
  * [[🤓 Windows|Windows]]
 
 ### [[🖥 Usage|Usage]]
