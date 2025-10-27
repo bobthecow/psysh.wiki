@@ -12,7 +12,7 @@ psysh --update-manual
 psysh --update-manual=fr
 ```
 
-**Note:** As of v0.12.14, PHAR builds include the PHP manual by default!
+**Note:** As of v0.12.14, phar builds include the PHP manual by default!
 
 ### Manual download
 
