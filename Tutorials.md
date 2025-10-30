@@ -1,7 +1,6 @@
 # 🎥 Tutorials & guides
 
 * [Sitepoint — Interactive PHP Debugging with PsySH](https://www.sitepoint.com/interactive-php-debugging-psysh/)
-* [PHP for Pirates — Interactive Debugging in PHP](https://presentate.com/bobthecow/talks/php-for-pirates)
 
 ### PsySH with the Laravel framework
 
