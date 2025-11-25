@@ -28,12 +28,6 @@ composer install
 ./bin/psysh
 ```
 
-Installation with PHIVE is also supported.
-
-```bash
-sudo phive install -g bobthecow/psysh
-```
-
 Homebrew users can install via Homebrew.
 
 ```bash
