@@ -23,17 +23,16 @@ Each time you enter input, PsySH checks timestamps of included files. Modified f
 ### What gets reloaded
 
  - ✅ Method bodies (including private/protected)
- - ✅ Function implementations
+ - ✅ Function implementations (and new functions!)
  - ✅ Class constants
  - ✅ Global constants
- - ✅ New methods and functions
 
 ### What cannot be reloaded
 
+ - ❌ New class methods
  - ❌ Class properties (adding/removing)
  - ❌ Class inheritance or interfaces
  - ❌ Method signatures (parameter types/counts)
- - ❌ Structural changes to classes
 
 For structural changes, you'll need to restart PsySH.
 
