@@ -92,6 +92,7 @@ Help:
 * `trace` — Show the current call stack.
 * `whereami` — Show where you are in the code.
 * `wtf` — Show the backtrace of the most recent exception.
+* `yolo` — Execute code, bypassing [[🔄 reloader safety checks|Code reloading]].
 
 #### Namespace-aware commands
 

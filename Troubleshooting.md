@@ -14,9 +14,9 @@ There also seems to be a bit of weirdness with process resources across forks (f
 
 ### Code reloading
 
-In PHP 5.x, install [the `runkit` extension](https://www.php.net/manual/en/book.runkit.php) to get runtime code reloading in PsySH. For early versions of PHP 7.x, you can use [runkit7](https://www.php.net/manual/en/book.runkit7.php) before version 4.0.0a1 where the `runkit_import` function was removed.
+PsySH supports [[🔄 automatic code reloading|Code reloading]] with the right extensions installed. For PHP 8.0+, install [uopz](https://www.php.net/manual/en/book.uopz.php). For PHP 7.4 and earlier, install [runkit](https://www.php.net/manual/en/book.runkit.php) or [runkit7](https://www.php.net/manual/en/book.runkit7.php).
 
-Unfortunately, due to limitations in PHP, PsySH does not support code reloading other versions of PHP. To pick up changes to existing code, you'll need to restart PsySH. See [more info than you ever wanted to know here](https://github.com/bobthecow/psysh/issues/416).
+Without these extensions, you'll need to restart PsySH to pick up changes to existing code.
 
 ### Debugging a web request
 
