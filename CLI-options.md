@@ -290,7 +290,7 @@ Alias for `--no-interactive`. Provided for compatibility with Symfony Console, C
 
 <tr><td colspan="2">
 
-### Project Trust Options
+### Restricted Mode Options
 
 </td></tr>
 
