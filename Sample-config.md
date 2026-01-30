@@ -150,6 +150,15 @@ return [
     // will run with `declare(strict_types=1)` behavior.
     'strictTypes' => false,
 
+    // Control whether PsySH trusts the current project. Untrusted projects run
+    // in Restricted Mode, which skips loading local config (.psysh.php), local
+    // PsySH binaries, and Composer autoloads.
+    //
+    //   \Psy\Configuration::PROJECT_TRUST_PROMPT to ask interactively
+    //   \Psy\Configuration::PROJECT_TRUST_ALWAYS to trust all projects
+    //   \Psy\Configuration::PROJECT_TRUST_NEVER to always run restricted
+    'trustProject' => 'prompt',
+
     // PsySH supports output themes, which control prompt strings, formatter
     // styles and colors, and compact output.
     //

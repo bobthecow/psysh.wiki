@@ -442,6 +442,31 @@ Default: `"modern"`
 <tr>
 <td>
 
+`trustProject`
+
+</td>
+<td>
+
+Control whether PsySH trusts the current project. Untrusted projects run in Restricted Mode, which skips loading local config (`.psysh.php`), local PsySH binaries, and Composer autoloads.
+
+```php
+'trustProject' => 'prompt',  // Ask interactively (default)
+'trustProject' => 'always',  // Trust all projects
+'trustProject' => 'never',   // Always run restricted
+```
+
+> [!WARNING]
+> Setting `'always'` in your global config disables Restricted Mode entirely, including for untrusted directories. Use `'prompt'` (the default) to trust projects individually.
+
+Trust decisions are persisted per-project in `trusted_projects.json` in the config directory. See also the `--trust-project` / `--no-trust-project` [[CLI options|CLI options]] and the `PSYSH_TRUST_PROJECT` environment variable.
+
+Default: `"prompt"`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `updateCheck`
 
 </td>

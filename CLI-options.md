@@ -290,6 +290,47 @@ Alias for `--no-interactive`. Provided for compatibility with Symfony Console, C
 
 <tr><td colspan="2">
 
+### Project Trust Options
+
+</td></tr>
+
+<tr>
+<td>
+
+`--trust-project`
+
+</td>
+<td>
+
+Trust the current project for this run. Skips the Restricted Mode prompt and loads local config, local PsySH binaries, and Composer autoloads.
+
+**Example:**
+```bash
+psysh --trust-project
+```
+
+</td>
+</tr>
+<tr>
+<td>
+
+`--no-trust-project`
+
+</td>
+<td>
+
+Force Restricted Mode for this run, even if the project has been trusted before.
+
+**Example:**
+```bash
+psysh --no-trust-project
+```
+
+</td>
+</tr>
+
+<tr><td colspan="2">
+
 ### Advanced Options
 
 </td></tr>
@@ -381,12 +422,17 @@ PsySH respects several environment variables to control its behavior and locate 
 ### PsySH-Specific Variables
 
 - `PSYSH_CONFIG` - Path to config file (same as `--config`)
+- `PSYSH_TRUST_PROJECT` - Set to `true` or `1` to trust all projects, `false` or `0` to force Restricted Mode
 - `PSYSH_IGNORE_ENV` - Set to `1` to bypass PHP version and extension checks (use with caution)
 
 **Examples:**
 ```bash
 # Use custom config file
 export PSYSH_CONFIG=/path/to/config.php
+psysh
+
+# Trust all projects
+export PSYSH_TRUST_PROJECT=true
 psysh
 
 # Override version/extension checks (not recommended)

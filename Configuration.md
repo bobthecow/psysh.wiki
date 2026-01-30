@@ -24,6 +24,8 @@ See [[the full list of configuration options|Config options]] and [[a sample con
 
 When PsySH starts, it checks for a per-project `.psysh.php` config file in the current directory. Both the global and the local config files are used if they exist. The global `config.php` is loaded first, and the local `.psysh.php` overrides and extends the global configuration.
 
+By default, PsySH prompts before loading local config from untrusted projects. See the [[`trustProject` config option|Config options]] for more info.
+
 
 ### Specifying a different config file
 
