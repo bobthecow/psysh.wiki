@@ -107,3 +107,11 @@ The `ls`, `doc`, and `show` commands resolve class names using the current names
 ```
 
 Combine with `warmAutoload` and `implicitUse` configuration for the best experience!
+
+#### Magic methods and properties
+
+The `ls`, `doc`, and `show` commands recognize magic methods and properties declared via `@method` and `@property` docblock tags. Magic members display in magenta to distinguish them from real methods and properties.
+
+Inheritance works as expected: magic members from parent classes, interfaces, and traits are included, with child declarations taking precedence.
+
+Tab completion also works with magic methods and properties.
