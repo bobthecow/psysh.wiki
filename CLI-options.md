@@ -290,7 +290,7 @@ Alias for `--no-interactive`. Provided for compatibility with Symfony Console, C
 
 <tr><td colspan="2">
 
-### Restricted Mode Options
+### Advanced Options
 
 </td></tr>
 
@@ -328,13 +328,6 @@ psysh --no-trust-project
 
 </td>
 </tr>
-
-<tr><td colspan="2">
-
-### Advanced Options
-
-</td></tr>
-
 <tr>
 <td>
 
