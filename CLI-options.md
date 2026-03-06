@@ -352,6 +352,25 @@ For fine-grained control, use the [[`warmAutoload` config option|Config options#
 <tr>
 <td>
 
+`--experimental-readline`
+
+</td>
+<td>
+
+Enable the [[🧪 Interactive Readline|Interactive readline]], a pure-PHP readline replacement with syntax-aware completions, multi-line editing, fuzzy matching, and more.
+
+Equivalent to the `useExperimentalReadline` [[config option|Config options]].
+
+**Example:**
+```bash
+psysh --experimental-readline
+```
+
+</td>
+</tr>
+<tr>
+<td>
+
 `--yolo`
 
 </td>

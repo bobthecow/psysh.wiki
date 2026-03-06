@@ -14,6 +14,7 @@ PsySH is a runtime developer console, interactive debugger and [REPL](https://en
  * [[⏳ Managing history|History]]
  * [[🔄 Code reloading|Code reloading]]
  * [[💲 System shell integration|Shell integration]]
+ * [[🧪 Interactive readline|Interactive readline]]
  * [[🎥 Tutorials & guides|Tutorials]]
  * [[🐛 Troubleshooting|Troubleshooting]]
 

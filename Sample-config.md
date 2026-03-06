@@ -207,6 +207,15 @@ return [
     // Valid options are "always", "daily", "weekly", "monthly", and "never".
     'updateManualCheck' => 'weekly',
 
+    // Enable experimental interactive readline: a pure-PHP readline
+    // replacement with syntax-aware completions, multi-line editing, fuzzy
+    // matching, reverse history search, and more. No ext-readline required.
+    'useExperimentalReadline' => true,
+
+    // Enable inline autosuggestions (fish-style ghost text) in interactive
+    // readline. Still a bit rough around the edges.
+    // 'useSuggestions' => true,
+
     // Enable bracketed paste support. If you use PHP built with readline
     // (not libedit) and a relatively modern terminal, enable this.
     'useBracketedPaste' => true,

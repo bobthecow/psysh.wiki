@@ -501,6 +501,24 @@ Default: `"weekly"`
 <tr>
 <td>
 
+`useExperimentalReadline`
+
+</td>
+<td>
+
+Enable the [[🧪 Interactive Readline|Interactive readline]], a pure-PHP readline replacement with syntax-aware completions, multi-line editing, fuzzy matching, reverse history search, and more. No `ext-readline` required.
+
+```php
+'useExperimentalReadline' => true,
+```
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `useBracketedPaste`
 
 </td>
@@ -553,6 +571,26 @@ Default: `true`
 You can disable tab completion if you want to. Not sure why you’d want to.
 
 Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useSuggestions`
+
+</td>
+<td>
+
+Enable inline autosuggestions (fish-style ghost text) when using [[🧪 Interactive Readline|Interactive readline]]. Shows suggestions from your command history as you type. Press Right to accept.
+
+Requires `useExperimentalReadline` to be enabled.
+
+```php
+'useSuggestions' => true,
+```
+
+Default: `false`
 
 </td>
 </tr>

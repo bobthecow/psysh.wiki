@@ -10,6 +10,7 @@
  * [[⏳ Managing history|History]]
  * [[🔄 Code reloading|Code reloading]]
  * [[💲 System shell integration|Shell integration]]
+ * [[🧪 Interactive readline|Interactive readline]]
  * [[🎥 Tutorials & guides|Tutorials]]
  * [[🐛 Troubleshooting|Troubleshooting]]
 
