@@ -42,7 +42,7 @@ Default: Default CodeCleaner with standard passes
 </td>
 <td>
 
-Override the clipboard command used by the `copy` [[Commands|command]]. Leave this unset to auto-detect a supported clipboard command.
+Override the clipboard command used by the `copy` [[Commands|commands]]. Leave this unset to auto-detect a supported clipboard command.
 
 This option is also runtime-configurable via `config set clipboardCommand <command>` or `config set clipboardCommand auto`.
 
