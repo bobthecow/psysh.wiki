@@ -31,6 +31,10 @@ return [
     // option for customizing PsySH's code transformation pipeline.
     // 'codeCleaner' => $myCustomCodeCleaner,
 
+    // Override the clipboard command used by the `copy` command. Leave this
+    // unset to auto-detect a supported clipboard command.
+    // 'clipboardCommand' => 'pbcopy',
+
     // While PsySH ships with a bunch of great commands, it's possible to add
     // your own for even more awesome. Any Psy command added here will be
     // available in your Psy shell sessions.
@@ -68,6 +72,12 @@ return [
     // errors. Set it to any valid `error_reporting` value to log only errors
     // which match that level.
     'errorLoggingLevel' => E_ALL & ~E_NOTICE,
+
+    // Add extra structured exception details to exception output. The callback
+    // receives the thrown exception and may return any dumpable value.
+    // 'exceptionDetails' => static function (\Throwable $e) {
+    //     return ['class' => $e::class];
+    // },
 
     // Always show array indexes (even for numeric arrays).
     'forceArrayIndexes' => true,
@@ -120,11 +130,11 @@ return [
         new \Psy\TabCompletion\Matcher\MongoDatabaseMatcher,
     ],
 
-    // If this is not set, it falls back to `less`. It is recommended that you
-    // set up `cli.pager` in your `php.ini` with your preferred output pager.
+    // Set a custom output pager command for PsySH. Set this to `false` to
+    // disable paging, or leave it unset to use `cli.pager` / `less`.
     'pager' => 'more',
 
-    // Specify a custom prompt.
+    // Specify a custom prompt. Deprecated; prefer `theme.prompt`.
     'prompt' => '>>>',
 
     // Print var_export-style return values.
@@ -136,6 +146,11 @@ return [
     // PsySH automatically inserts semicolons at the end of input if a statement
     // is missing one. To disable this, set `requireSemicolons` to true.
     'requireSemicolons' => true,
+
+    // Suppress return value display when input ends with an unnecessary
+    // trailing semicolon. The value is still assigned to `$_`. Set to 'double'
+    // to require `;;` instead.
+    'semicolonsSuppressReturn' => true,
 
     // Set the shell's temporary directory location. Defaults to `/psysh` inside
     // the system's temp dir unless explicitly overridden.
@@ -207,18 +222,30 @@ return [
     // Valid options are "always", "daily", "weekly", "monthly", and "never".
     'updateManualCheck' => 'weekly',
 
+    // Temporary compatibility flag to keep the old triple-quoted multiline
+    // string output format. Leave this disabled to use the newer heredoc-style
+    // output.
+    'useDeprecatedMultilineStrings' => false,
+
     // Enable experimental interactive readline: a pure-PHP readline
     // replacement with syntax-aware completions, multi-line editing, fuzzy
     // matching, reverse history search, and more. No ext-readline required.
     'useExperimentalReadline' => true,
 
+    // Disable live syntax and command highlighting in interactive readline.
+    // 'useSyntaxHighlighting' => false,
+
     // Enable inline autosuggestions (fish-style ghost text) in interactive
     // readline. Still a bit rough around the edges.
     // 'useSuggestions' => true,
 
-    // Enable bracketed paste support. If you use PHP built with readline
-    // (not libedit) and a relatively modern terminal, enable this.
+    // Enable bracketed paste support when the active readline implementation
+    // supports it.
     'useBracketedPaste' => true,
+
+    // Use OSC 52 escape sequences for clipboard copy support. Useful over SSH
+    // when your terminal supports it.
+    'useOsc52Clipboard' => false,
 
     // By default, PsySH will use a 'forking' execution loop if pcntl is
     // installed. This is by far the best way to use it, but you can override

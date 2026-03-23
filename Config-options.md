@@ -37,6 +37,22 @@ Default: Default CodeCleaner with standard passes
 <tr>
 <td>
 
+`clipboardCommand`
+
+</td>
+<td>
+
+Override the clipboard command used by the `copy` [[Commands|command]]. Leave this unset to auto-detect a supported clipboard command.
+
+This option is also runtime-configurable via `config set clipboardCommand <command>` or `config set clipboardCommand auto`.
+
+Default: auto-detect known clipboard commands
+
+</td>
+</tr>
+<tr>
+<td>
+
 `colorMode`
 
 </td>
@@ -129,6 +145,26 @@ Default: `false`
 While PsySH respects the current `error_reporting` level, and doesn’t throw exceptions for all errors, it does log all errors regardless of level. Set `errorLoggingLevel` to 0 to prevent logging non-thrown errors. Set it to any valid `error_reporting` value to log only errors which match that level.
 
 Default: `E_ALL`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`exceptionDetails`
+
+</td>
+<td>
+
+Provide a callback to render extra structured exception details in `wtf`, `show`, and uncaught exception output. The callback receives the thrown exception and may return any dumpable value; returning `null` suppresses extra output.
+
+```php
+'exceptionDetails' => static function (\Throwable $e) {
+    return ['class' => $e::class];
+},
+```
+
+Default: `null`
 
 </td>
 </tr>
@@ -312,12 +348,11 @@ Default: `[]`
 </td>
 <td>
 
-If this is not set, it falls back to `less`. It is recommended that you set up `cli.pager` in your `php.ini` with your preferred output pager.
+Set a custom output pager command for PsySH. Set this to `false` to disable paging entirely, or leave it unset to use default pager resolution (`cli.pager`, then `less` when available).
 
-_If you want to use a different pager only for Psy shell sessions, you can override it here._
+The command line `--pager` and `--no-pager` flags override this for a single run. During a session, use `config set pager default`, `config set pager off`, or `config set pager <command>`.
 
-Default: `cli.pager` ini setting
-
+Default: default pager resolution (`cli.pager`, then `less`)
 
 </td>
 </tr>
@@ -368,6 +403,24 @@ Default: `false`
 <td>
 
 PsySH automatically inserts semicolons at the end of input if a statement is missing one. To disable this, set `requireSemicolons` to true.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`semicolonsSuppressReturn`
+
+</td>
+<td>
+
+Suppress display of the return value when input ends with an unnecessary trailing semicolon. The value is still assigned to `$_`.
+
+Set this to `true` to suppress on a single trailing semicolon, or `'double'` to require `;;` instead.
+
+This option is also runtime-configurable via `config set semicolonsSuppressReturn on|off|double`.
 
 Default: `false`
 
@@ -519,12 +572,44 @@ Default: `false`
 <tr>
 <td>
 
+`useDeprecatedMultilineStrings`
+
+</td>
+<td>
+
+Temporary compatibility flag to keep the old triple-quoted multiline string output format. By default, PsySH now renders multiline strings using heredoc-style output.
+
+This is a temporary compatibility flag and is expected to go away in the next major release.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
 `useBracketedPaste`
 
 </td>
 <td>
 
-Enable bracketed paste support. If you use PHP built with readline (not libedit) and a relatively modern terminal, _enable this_.
+Enable bracketed paste support when the active readline implementation supports it. With [[🧪 Interactive Readline|Interactive readline]], this controls whether multi-line pastes are handled as a single block.
+
+Default: `false`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useOsc52Clipboard`
+
+</td>
+<td>
+
+Enable OSC 52 clipboard copying. This is especially useful over SSH or in remote terminals where local clipboard helper commands are unavailable.
+
+This option is also runtime-configurable via `config set useOsc52Clipboard on|off`.
 
 Default: `false`
 
@@ -569,6 +654,22 @@ Default: `true`
 <td>
 
 You can disable tab completion if you want to. Not sure why you’d want to.
+
+Default: `true`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`useSyntaxHighlighting`
+
+</td>
+<td>
+
+Enable live syntax and command highlighting in [[🧪 Interactive Readline|Interactive readline]].
+
+Requires `useExperimentalReadline` to be enabled. This option is also runtime-configurable via `config set useSyntaxHighlighting on|off`.
 
 Default: `true`
 

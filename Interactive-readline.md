@@ -9,6 +9,9 @@ PsySH's interactive readline is a pure-PHP readline replacement that gives PsySH
 ```php
 // In your PsySH config file
 'useExperimentalReadline' => true,
+// 'useSuggestions' => true,
+// 'useBracketedPaste' => true,
+// 'useSyntaxHighlighting' => false,
 ```
 
 ```bash
@@ -37,6 +40,16 @@ Completions display in a multi-column menu. Use arrow keys to browse, keep typin
 ### Custom matchers still work
 
 Existing custom tab completion matchers (via the `matchers` config option) are automatically bridged into the new completion system via `MatcherAdapterSource`.
+
+## Syntax highlighting
+
+Interactive readline highlights PHP syntax and PsySH commands as you type.
+
+```php
+'useSyntaxHighlighting' => true,
+```
+
+This is enabled by default when interactive readline is active. If you run into terminal rendering issues, disable it with `'useSyntaxHighlighting' => false` or `config set useSyntaxHighlighting off`.
 
 ## Multi-line editing
 
@@ -73,7 +86,7 @@ Works for `()`, `[]`, `{}`, `""`, and `''`.
 
 ## Bracketed paste
 
-Paste multi-line code and it arrives verbatim as a single block; no line-by-line execution, no auto-indentation interference. This just works with any modern terminal.
+Enable bracketed paste with `'useBracketedPaste' => true` to have multi-line code inserted verbatim as a single block, without line-by-line execution or auto-indentation interference.
 
 ## Keyboard shortcuts
 

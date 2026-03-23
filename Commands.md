@@ -78,6 +78,8 @@ Help:
 
 * `buffer` — Show (or clear) the contents of the code input buffer.
 * `clear` — Clear the Psy Shell screen.
+* `config` — Inspect or update runtime-configurable PsySH settings for the current session.
+* `copy` — Copy a value to the clipboard.
 * `doc` — Read the documentation for an object, class, constant, method or property.
 * `dump` — Dump an object or primitive.
 * `edit` — Open an external editor. Afterwards, get produced code in input buffer.
@@ -93,6 +95,33 @@ Help:
 * `whereami` — Show where you are in the code.
 * `wtf` — Show the backtrace of the most recent exception.
 * `yolo` — Execute code, bypassing [[🔄 reloader safety checks|Code reloading]].
+
+### The `config` command
+
+The `config` command lets you inspect and update a subset of PsySH settings at runtime for the current shell session.
+
+```
+>>> config list
+>>> config get pager
+>>> config set pager off
+>>> config set semicolonsSuppressReturn double
+```
+
+These changes are session-local only. If you want them to persist, add them to your PsySH config file.
+
+Runtime-configurable settings currently include `verbosity`, `useUnicode`, `errorLoggingLevel`, `clipboardCommand`, `useOsc52Clipboard`, `colorMode`, `theme`, `pager`, `requireSemicolons`, `semicolonsSuppressReturn`, `useBracketedPaste`, `useSyntaxHighlighting`, and `useSuggestions`.
+
+### The `copy` command
+
+The `copy` command copies a value to your clipboard.
+
+```
+>>> copy
+>>> copy User::all()->toArray()
+>>> copy new Foo()
+```
+
+With no arguments, `copy` uses the last evaluated result (`$_`). With an expression, it evaluates the expression and copies the exported value. Clipboard behavior can be customized with the `clipboardCommand` and `useOsc52Clipboard` [[config options|Config options]].
 
 #### Namespace-aware commands
 

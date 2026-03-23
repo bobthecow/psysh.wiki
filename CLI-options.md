@@ -30,6 +30,18 @@ Display help message showing available options and usage.
 <tr>
 <td>
 
+`--info`
+
+</td>
+<td>
+
+Display PsySH environment and configuration info, including readline, autocomplete, manual, and pager details.
+
+</td>
+</tr>
+<tr>
+<td>
+
 `-c`, `--config FILE`
 
 </td>
@@ -174,6 +186,36 @@ Run with compact output (less whitespace). This is the same as using the `compac
 ```bash
 psysh --compact
 ```
+
+</td>
+</tr>
+<tr>
+<td>
+
+`--pager[=PAGER]`
+
+</td>
+<td>
+
+Use an alternate output pager command for this run. With no value, PsySH uses the default pager resolution even if your config file specifies a custom pager.
+
+**Example:**
+```bash
+psysh --pager
+psysh --pager='less -R'
+```
+
+</td>
+</tr>
+<tr>
+<td>
+
+`--no-pager`
+
+</td>
+<td>
+
+Disable paging output for this run.
 
 </td>
 </tr>
